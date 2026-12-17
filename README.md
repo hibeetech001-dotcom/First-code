@@ -2,6 +2,8 @@
 
 A polished, responsive single-page academic portfolio built with **React 19**, **Vite 8**, **Tailwind CSS v4**, and **Lucide React**. Content lives in structured JSON files under `src/content/` and can be edited either directly or through the built-in **Sveltia CMS** at `/admin`.
 
+**Repository:** [github.com/hibeetech001-dotcom/First-code](https://github.com/hibeetech001-dotcom/First-code)
+
 > **Before publishing:** every value written in `CAPITALS` (for example `FULL_NAME`, `EMAIL_ADDRESS`, `PRIMARY_RESEARCH_AREA`) is a placeholder, and sample publications are labelled **Sample placeholder**. Replace them with verified information — see the checklist at the end.
 
 ---
@@ -19,7 +21,15 @@ npm run preview    # preview the production build (http://localhost:4173)
 
 No React Router is needed: the site is a single page with accessible anchor navigation (`#home`, `#about`, …).
 
-The content manager is a static page at **`/admin/index.html`** (for example `http://localhost:5173/admin/index.html`). It is powered by Sveltia CMS and commits changes to your GitHub repository; see [Content management](#1-content-management-cms).
+### Editing content locally
+
+The content manager is a static page at **`/admin/index.html`**. To edit this project on your machine without a GitHub login:
+
+```bash
+npm run dev
+```
+
+Then open **http://localhost:5173/admin/index.html** in **Chrome or Edge**, click **Work with Local Repository**, and select the project folder (the one containing `.git`). Edits are saved directly to `src/content/` and `public/uploads/`, and the site reloads as you save. See [Content management](#1-content-management-cms).
 
 ---
 
@@ -30,7 +40,7 @@ public/
   admin/            Sveltia CMS (index.html + config.yml)
   documents/        CV_FILE.pdf and sample-publication.pdf (replace with real files)
   images/           portrait, about visual, and Open Graph cover
-  uploads/          media uploaded through the CMS (created on first upload)
+  uploads/          CMS uploads (kept in Git with .gitkeep; served at /uploads/...)
   favicon.svg/.ico  monogram favicon (initials "FN")
 src/
   content/          ← ALL editable content
@@ -62,7 +72,7 @@ vercel.json         Vercel build settings and /admin redirects
 
 ## 1. Content management (CMS)
 
-The admin is **Git-based**: saving an entry commits JSON (and any uploaded media) to your repository, and Vercel rebuilds the site automatically. There is no database and no server to maintain.
+The admin is **Git-based**: there is no database or backend to maintain. When you save in the deployed admin, JSON (and any uploaded media) is committed to your repository and Vercel rebuilds automatically. When you work with a local repository, saving writes the same files to disk so you can review and commit them yourself.
 
 ### Repository setting
 
@@ -90,21 +100,23 @@ The CMS is configured with `auth_methods: [token]`, so no OAuth server or callba
 
 ### Option B — edit locally
 
-Sveltia can edit a local Git repository directly in the browser, with no proxy server:
+This project is already a Git repository connected to GitHub, and local editing requires no token. Sveltia edits the working tree directly in the browser using the File System Access API:
 
-1. Install Git if it is not already available (`git --version`). On Windows, [Git for Windows](https://git-scm.com/download/win) or GitHub Desktop both work.
-2. Make the project a Git repository if it is not one yet:
+1. Run `npm run dev`.
+2. In **Chrome or Edge**, open `http://localhost:5173/admin/index.html`.
+3. Choose **Work with Local Repository** and select the **project root folder** (the one containing `.git`).
+4. Grant **Edit files** permission when the browser asks.
+5. Edit a section and press **Save**. Files under `src/content/` and `public/uploads/` change on disk, and the site hot-reloads.
+6. Review and publish the changes:
    ```bash
-   git init -b main
+   git status
+   git diff
    git add .
-   git commit -m "Initial commit"
+   git commit -m "Update portfolio content"
+   git push
    ```
-3. Run `npm run dev`.
-4. In **Chrome or Edge**, open `http://localhost:5173/admin/index.html`.
-5. Choose **Work with Local Repository** and select the **project root folder** (the one containing `.git`).
-6. Edit and save. Files under `src/content/` and `public/uploads/` change on disk; review the diff and commit/push with your Git client. You can optionally let the CMS commit for you in **Settings → Developer → Commit Changes to Git** (set a local Git name/email first).
 
-Local folder access uses the File System Access API, so it is Chromium-only. The deployed CMS works in all modern browsers.
+Local folder access uses the File System Access API, so it is Chromium-only. The deployed CMS works in all modern browsers. If you copy the project without its `.git` folder, run `git init -b main`, add the remote, and make an initial commit before using local mode.
 
 ### What the CMS manages
 
@@ -258,27 +270,28 @@ The CMS labels this collection **Professional Profiles**. The `id` field control
 
 ## 9. Deploying to Vercel
 
-The CMS requires a GitHub repository, so deploy from Git rather than uploading a folder.
+The code is already pushed to **`hibeetech001-dotcom/First-code`** (branch `main`), and Vercel deploys from Git.
 
-This project is already connected to **`hibeetech001-dotcom/First-code`** (branch `main`).
-
-1. **Push the project** to the repository's `main` branch. With Git installed:
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "Academic portfolio with CMS"
-   git remote add origin https://github.com/hibeetech001-dotcom/First-code.git
-   git push -u origin main
-   ```
-   (GitHub Desktop can do the same steps without the command line.) If you use a different repository — or rename, transfer, or fork this one — update `repo:` in `public/admin/config.yml` to `OWNER/REPOSITORY` and commit the change.
-2. In **Vercel**, choose **Add New → Project**, import the repository, and keep the detected settings:
+1. In **Vercel**, choose **Add New → Project**, import the repository, and keep the detected settings:
    - **Framework preset:** Vite
    - **Build command:** `npm run build`
    - **Output directory:** `dist`
    - Add `VITE_CONTACT_ENDPOINT` under **Environment Variables** if you use the contact form.
-3. Deploy, then open `https://YOUR-SITE.vercel.app/admin/index.html` and sign in with a fine-grained token (see [Content management](#1-content-management-cms)).
-4. Make a small edit, save, and confirm that a commit appears on GitHub and a new Vercel deployment starts. The live site updates when the build finishes.
-5. After the final domain is known, update the canonical URL and absolute `og:url` / `og:image` values in `index.html`.
+2. Click **Deploy**, then open `https://YOUR-SITE.vercel.app/admin/index.html` and sign in with a fine-grained token (see [Content management](#1-content-management-cms)).
+3. Make a small edit, save, and confirm that a commit appears on GitHub and a new Vercel deployment starts. The live site updates when the build finishes.
+4. After the final domain is known, update the canonical URL and absolute `og:url` / `og:image` values in `index.html`.
+
+Future content updates: edit locally or in the deployed admin, then commit and push — every push to `main` triggers a new deployment.
+
+**Recreating the repository from scratch:** this repository is already initialized, committed, and pushed. If you copy the project folder without its Git history, install Git, then run the following. If you use a different repository — or rename, transfer, or fork this one — update `repo:` in `public/admin/config.yml` to `OWNER/REPOSITORY` and commit the change.
+
+```bash
+git init -b main
+git add .
+git commit -m "Academic portfolio with CMS"
+git remote add origin https://github.com/hibeetech001-dotcom/First-code.git
+git push -u origin main
+```
 
 `vercel.json` redirects `/admin` and `/admin/` to `/admin/index.html` for convenience. The admin is served as a static file; no SPA rewrite is required.
 
@@ -293,6 +306,8 @@ This project is already connected to **`hibeetech001-dotcom/First-code`** (branc
 | Login says the repository is not found | `repo:` in `public/admin/config.yml` does not match the GitHub repository (`OWNER/REPOSITORY`), the token is not scoped to that repository, or the branch name is wrong |
 | Save fails with permission errors | Token needs **Contents: Read and write**; if you enable the editorial workflow, it also needs **Pull requests: Read and write** |
 | “Work with Local Repository” is missing | Not running on localhost, the folder has no `.git` directory, or the browser is not Chromium-based |
+| Local editing cannot save or nothing changes on disk | Choose **Edit files** when the browser asks for folder permission, and make sure the selected folder is the project root with `.git` and `src/content/` |
+| `git push` hangs after sign-in on Windows | Git for Windows' credential helper selector can stall in non-interactive terminals. In Git Bash, run `git config --local --add credential.helper ""` and `git config --local --add credential.helper manager`, then push again |
 | Uploads do not appear on the site | Confirm the file is in `public/uploads/`, the saved path starts with `/uploads/`, and the deployment finished |
 | Changes were committed but the site is unchanged | Check the Vercel deployment log — the build may have failed |
 | Config error on the login screen | YAML indentation or an invalid option; compare against the [Sveltia config docs](https://sveltiacms.app/docs/config-basics) and the schema comment at the top of the file |
@@ -313,7 +328,9 @@ This project is already connected to **`hibeetech001-dotcom/First-code`** (branc
 - [ ] Add real `email`, `phone`, `address`, and profile URLs (or leave unused fields empty)
 - [ ] Replace `CV_FILE.pdf` and `sample-publication.pdf`; update/remove PDF links
 - [ ] Replace `og-cover.png` / favicon if your initials are not “FN”, and update `index.html` meta tags with real values and absolute URLs
-- [ ] Set `repo:` in `public/admin/config.yml` and deploy to Vercel
-- [ ] Sign in at `/admin/index.html`, make a test edit, and confirm the rebuild
+- [ ] Edit content locally at `http://localhost:5173/admin/index.html` (**Work with Local Repository**) and save a test change
+- [ ] Commit and push the content to `main`
+- [ ] Import `hibeetech001-dotcom/First-code` into Vercel, deploy, and confirm the live site
+- [ ] Sign in at the deployed `/admin/index.html` with a fine-grained token, make a test edit, and confirm the rebuild
 - [ ] Configure `VITE_CONTACT_ENDPOINT` (or keep the honest fallback) and test a real submission
 - [ ] Run `npm run build` and spot-check the result
