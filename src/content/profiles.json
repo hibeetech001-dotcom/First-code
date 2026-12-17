@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "id": "google-scholar",
+      "name": "Google Scholar",
+      "handle": "ADD_PROFILE_HANDLE",
+      "url": "",
+      "description": "Citations, h-index, and full publication list."
+    },
+    {
+      "id": "orcid",
+      "name": "ORCID",
+      "handle": "YOUR_ORCID_ID",
+      "url": "",
+      "description": "Persistent researcher identifier and works record."
+    },
+    {
+      "id": "researchgate",
+      "name": "ResearchGate",
+      "handle": "ADD_PROFILE_HANDLE",
+      "url": "",
+      "description": "Research outputs, projects, and scholarly network."
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "handle": "ADD_PROFILE_HANDLE",
+      "url": "",
+      "description": "Professional background and academic network."
+    },
+    {
+      "id": "academia",
+      "name": "Academia.edu",
+      "handle": "ADD_PROFILE_HANDLE",
+      "url": "",
+      "description": "Papers, talks, and teaching materials."
+    },
+    {
+      "id": "institution",
+      "name": "Institutional Profile",
+      "handle": "ADD_PROFILE_HANDLE",
+      "url": "",
+      "description": "Official faculty or department profile page."
+    }
+  ]
+}

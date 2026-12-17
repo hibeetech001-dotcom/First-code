@@ -1,0 +1,788 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# ---------------------------------------------------------------------------
+# SVELTIA CMS CONFIGURATION
+# ---------------------------------------------------------------------------
+# Admin URL: /admin/index.html
+#
+# REPOSITORY
+#  Connected to hibeetech001-dotcom/First-code on branch "main".
+#  If you rename, transfer, or fork the repository, update `repo:` below.
+#
+# BEFORE DEPLOYING
+#  1. Commit and push to the "main" branch.
+#  2. Deploy the repository to Vercel (build: npm run build, output: dist).
+#  3. Open https://YOUR-SITE/admin/index.html and sign in with a fine-grained
+#     GitHub token that has Contents: Read and write for this repository.
+#
+# LOCAL EDITING
+#  Run `npm run dev`, open http://localhost:5173/admin/index.html in Chrome or
+#  Edge, choose "Work with Local Repository", and select the project folder.
+#  This requires Git to be installed and the folder to be a Git repository.
+#
+# MEDIA
+#  Uploads are saved to public/uploads/ and referenced as /uploads/...
+#  Images and PDFs both live there; the public site serves them directly.
+# ---------------------------------------------------------------------------
+
+backend:
+  name: github
+  repo: hibeetech001-dotcom/First-code
+  branch: main
+  auth_methods: [token]
+
+media_folder: public/uploads
+public_folder: /uploads
+
+app_title: Academic Portfolio — Content Manager
+logo:
+  src: /favicon.svg
+  show_in_header: true
+
+# Do not write optional fields that are left blank. The site hides empty values.
+output:
+  omit_empty_optional_fields: true
+
+singletons:
+  # -------------------------------------------------------------------------
+  # PROFILE, HERO & ABOUT
+  # -------------------------------------------------------------------------
+  - name: profile
+    label: Profile & About
+    file: src/content/profile.json
+    fields:
+      - label: Personal details
+        name: personal
+        widget: object
+        fields:
+          - label: Full name
+            name: fullName
+            widget: string
+            hint: Displayed in the hero, footer, and page metadata.
+          - label: Initials
+            name: initials
+            widget: string
+            hint: Two letters used for the monogram and profile tiles.
+          - label: Academic title
+            name: academicTitle
+            widget: string
+            hint: "For example: Lecturer in [Field]."
+          - label: Role summary
+            name: roleSummary
+            widget: string
+            hint: Short line under your name, e.g. Lecturer · Researcher · Academic Professional.
+          - label: Department
+            name: department
+            widget: string
+          - label: University
+            name: university
+            widget: string
+          - label: Years of experience
+            name: yearsOfExperience
+            widget: string
+            hint: Numeric value used in the About statistics. Use XX until verified.
+          - label: Research specialisation label
+            name: researchSpecialization
+            widget: string
+            hint: Short label used in the About statistics.
+          - label: Portrait image
+            name: profileImage
+            widget: image
+            hint: Square portrait. Uploads are saved to public/uploads and referenced as /uploads/...
+          - label: Portrait alt text
+            name: profileImageAlt
+            widget: string
+            hint: Describe the photo for screen readers.
+          - label: About section image
+            name: aboutImage
+            widget: image
+            hint: Editorial or teaching photo used in the About section.
+          - label: About image alt text
+            name: aboutImageAlt
+            widget: string
+          - label: CV file
+            name: cvFile
+            widget: file
+            accept: application/pdf,.pdf
+            hint: PDF only. The included CV_FILE.pdf is a placeholder; upload the real CV to replace it.
+          - label: CV download filename
+            name: cvFileName
+            widget: string
+            hint: Filename visitors see when they download the CV.
+          - label: Email address
+            name: email
+            widget: string
+            hint: Use a real address. Placeholder values are hidden by the site.
+          - label: Phone number
+            name: phone
+            widget: string
+            required: false
+            hint: Optional. Leave blank to hide this row.
+          - label: Institutional address
+            name: address
+            widget: string
+            required: false
+            hint: Optional. Leave blank to hide this row.
+          - label: LinkedIn URL
+            name: linkedIn
+            widget: string
+            required: false
+            hint: Full https:// URL. Leave blank to hide the link.
+
+      - label: Hero section
+        name: hero
+        widget: object
+        fields:
+          - label: Eyebrow label
+            name: eyebrow
+            widget: string
+            hint: Small label above your name, e.g. Academic Portfolio.
+          - label: Introductory paragraph
+            name: intro
+            widget: text
+
+      - label: About section
+        name: about
+        widget: object
+        fields:
+          - label: Biography paragraphs
+            name: bio
+            widget: list
+            label_singular: Paragraph
+            field:
+              label: Paragraph
+              name: paragraph
+              widget: text
+          - label: Areas of expertise
+            name: expertise
+            widget: list
+            label_singular: Expertise area
+            field:
+              label: Area
+              name: area
+              widget: string
+          - label: Teaching and research philosophy
+            name: philosophy
+            widget: text
+
+  # -------------------------------------------------------------------------
+  # SECTION INTRODUCTIONS
+  # -------------------------------------------------------------------------
+  - name: intros
+    label: Section Introductions
+    file: src/content/intros.json
+    fields:
+      - label: Teaching introduction
+        name: teaching
+        widget: text
+        hint: Short paragraph shown under the Teaching heading.
+      - label: Research introduction
+        name: research
+        widget: text
+        hint: Short paragraph shown under the Research heading.
+      - label: Publications introduction
+        name: publications
+        widget: text
+        hint: Short paragraph shown under the Publications heading.
+      - label: Experience introduction
+        name: experience
+        widget: text
+        hint: Short paragraph shown under the Experience heading.
+      - label: Qualifications introduction
+        name: qualifications
+        widget: text
+        hint: Short paragraph shown under the Qualifications heading.
+      - label: Achievements introduction
+        name: achievements
+        widget: text
+        hint: Short paragraph shown under the Achievements heading.
+      - label: Conferences introduction
+        name: conferences
+        widget: text
+        hint: Short paragraph shown under the Conferences heading.
+      - label: Profiles introduction
+        name: profiles
+        widget: text
+        hint: Short paragraph shown under the Profiles heading.
+      - label: Contact introduction
+        name: contact
+        widget: text
+        hint: Short paragraph shown under the Contact heading.
+
+  # -------------------------------------------------------------------------
+  # TEACHING
+  # -------------------------------------------------------------------------
+  - name: teaching
+    label: Teaching
+    file: src/content/teaching.json
+    fields:
+      - label: Courses
+        name: courses
+        widget: list
+        label_singular: Course
+        summary: "{{code}} — {{title}}"
+        collapsed: true
+        fields:
+          - label: Course code
+            name: code
+            widget: string
+            hint: "For example: COURSE_CODE_101."
+          - label: Course title
+            name: title
+            widget: string
+          - label: Level
+            name: level
+            widget: select
+            options:
+              - Undergraduate
+              - Postgraduate
+              - Professional
+              - Other
+          - label: Description
+            name: description
+            widget: text
+          - label: Topics covered
+            name: topics
+            widget: list
+            label_singular: Topic
+            field:
+              label: Topic
+              name: topic
+              widget: string
+          - label: Icon
+            name: icon
+            widget: select
+            options:
+              - award
+              - badge-check
+              - book-marked
+              - book-open
+              - briefcase
+              - calendar-days
+              - chart-column
+              - clipboard-check
+              - database
+              - file-text
+              - flask-conical
+              - globe
+              - graduation-cap
+              - hand-coins
+              - landmark
+              - lightbulb
+              - medal
+              - mic
+              - microscope
+              - network
+              - pen-line
+              - presentation
+              - scale
+              - scroll-text
+              - star
+              - trophy
+              - users
+
+      - label: Teaching approach introduction
+        name: approachIntro
+        widget: text
+
+      - label: Teaching approach
+        name: approach
+        widget: list
+        label_singular: Approach item
+        summary: "{{title}}"
+        collapsed: true
+        fields:
+          - label: Title
+            name: title
+            widget: string
+          - label: Icon
+            name: icon
+            widget: select
+            options:
+              - award
+              - badge-check
+              - book-marked
+              - book-open
+              - briefcase
+              - calendar-days
+              - chart-column
+              - clipboard-check
+              - database
+              - file-text
+              - flask-conical
+              - globe
+              - graduation-cap
+              - hand-coins
+              - landmark
+              - lightbulb
+              - medal
+              - mic
+              - microscope
+              - network
+              - pen-line
+              - presentation
+              - scale
+              - scroll-text
+              - star
+              - trophy
+              - users
+          - label: Description
+            name: description
+            widget: text
+
+  # -------------------------------------------------------------------------
+  # RESEARCH
+  # -------------------------------------------------------------------------
+  - name: research
+    label: Research
+    file: src/content/research.json
+    fields:
+      - label: Research interests
+        name: interests
+        widget: list
+        label_singular: Research interest
+        summary: "{{title}}"
+        collapsed: true
+        fields:
+          - label: Title
+            name: title
+            widget: string
+          - label: Tag
+            name: tag
+            widget: string
+            hint: "Short label, e.g. Primary area or Emerging interest."
+          - label: Icon
+            name: icon
+            widget: select
+            options:
+              - award
+              - badge-check
+              - book-marked
+              - book-open
+              - briefcase
+              - calendar-days
+              - chart-column
+              - clipboard-check
+              - database
+              - file-text
+              - flask-conical
+              - globe
+              - graduation-cap
+              - hand-coins
+              - landmark
+              - lightbulb
+              - medal
+              - mic
+              - microscope
+              - network
+              - pen-line
+              - presentation
+              - scale
+              - scroll-text
+              - star
+              - trophy
+              - users
+          - label: Description
+            name: description
+            widget: text
+
+      - label: Current projects
+        name: projects
+        widget: list
+        label_singular: Project
+        summary: "{{title}}"
+        collapsed: true
+        fields:
+          - label: Title
+            name: title
+            widget: string
+          - label: Status
+            name: status
+            widget: string
+            hint: "For example: In progress, Planned, or Completed."
+          - label: Description
+            name: description
+            widget: text
+
+      - label: Research objectives
+        name: objectives
+        widget: list
+        label_singular: Objective
+        field:
+          label: Objective
+          name: objective
+          widget: text
+
+      - label: Collaboration
+        name: collaboration
+        widget: object
+        fields:
+          - label: Collaboration text
+            name: text
+            widget: text
+          - label: Collaboration areas
+            name: areas
+            widget: list
+            label_singular: Area
+            field:
+              label: Area
+              name: area
+              widget: string
+
+  # -------------------------------------------------------------------------
+  # ACADEMIC EXPERIENCE
+  # -------------------------------------------------------------------------
+  - name: experience
+    label: Academic Experience
+    file: src/content/experience.json
+    fields:
+      - label: Appointments
+        name: items
+        widget: list
+        label_singular: Appointment
+        summary: "{{position}} — {{institution}}"
+        collapsed: true
+        fields:
+          - label: Position
+            name: position
+            widget: string
+          - label: Institution
+            name: institution
+            widget: string
+          - label: Department
+            name: department
+            widget: string
+          - label: Type
+            name: type
+            widget: string
+            hint: "For example: Academic Appointment, Research Role, or Leadership & Service."
+          - label: Start year
+            name: start
+            widget: string
+            hint: "For example: 2020."
+          - label: End year
+            name: end
+            widget: string
+            hint: "For example: 2024 or Present."
+          - label: Responsibilities
+            name: responsibilities
+            widget: list
+            label_singular: Responsibility
+            field:
+              label: Responsibility
+              name: responsibility
+              widget: text
+
+  # -------------------------------------------------------------------------
+  # QUALIFICATIONS & CERTIFICATIONS
+  # -------------------------------------------------------------------------
+  - name: qualifications
+    label: Qualifications & Certifications
+    file: src/content/qualifications.json
+    fields:
+      - label: Degrees
+        name: degrees
+        widget: list
+        label_singular: Degree
+        summary: "{{degree}} — {{institution}}"
+        collapsed: true
+        fields:
+          - label: Degree
+            name: degree
+            widget: string
+          - label: Field of study
+            name: field
+            widget: string
+          - label: Institution
+            name: institution
+            widget: string
+          - label: Year
+            name: year
+            widget: string
+          - label: Details
+            name: details
+            widget: text
+            hint: Thesis title, specialisation, or honours classification.
+
+      - label: Certifications
+        name: certifications
+        widget: list
+        label_singular: Certification
+        summary: "{{title}}"
+        collapsed: true
+        fields:
+          - label: Title
+            name: title
+            widget: string
+          - label: Issuing organisation
+            name: issuer
+            widget: string
+          - label: Year
+            name: year
+            widget: string
+
+      - label: Training and development
+        name: training
+        widget: list
+        label_singular: Training item
+        summary: "{{title}}"
+        collapsed: true
+        fields:
+          - label: Title
+            name: title
+            widget: string
+          - label: Provider
+            name: provider
+            widget: string
+          - label: Year
+            name: year
+            widget: string
+
+  # -------------------------------------------------------------------------
+  # ACHIEVEMENTS & AWARDS
+  # -------------------------------------------------------------------------
+  - name: achievements
+    label: Achievements & Awards
+    file: src/content/achievements.json
+    fields:
+      - label: Achievements
+        name: items
+        widget: list
+        label_singular: Achievement
+        summary: "{{title}}"
+        collapsed: true
+        fields:
+          - label: Category
+            name: category
+            widget: string
+            hint: "For example: Academic Award, Research Grant, or Professional Recognition."
+          - label: Title
+            name: title
+            widget: string
+          - label: Year
+            name: year
+            widget: string
+          - label: Awarding body
+            name: awardingBody
+            widget: string
+          - label: Description
+            name: description
+            widget: text
+          - label: Icon
+            name: icon
+            widget: select
+            options:
+              - award
+              - badge-check
+              - book-marked
+              - book-open
+              - briefcase
+              - calendar-days
+              - chart-column
+              - clipboard-check
+              - database
+              - file-text
+              - flask-conical
+              - globe
+              - graduation-cap
+              - hand-coins
+              - landmark
+              - lightbulb
+              - medal
+              - mic
+              - microscope
+              - network
+              - pen-line
+              - presentation
+              - scale
+              - scroll-text
+              - star
+              - trophy
+              - users
+
+  # -------------------------------------------------------------------------
+  # CONFERENCES & PROFESSIONAL ACTIVITIES
+  # -------------------------------------------------------------------------
+  - name: conferences
+    label: Conferences & Activities
+    file: src/content/conferences.json
+    fields:
+      - label: Events
+        name: events
+        widget: list
+        label_singular: Event
+        summary: "{{title}}"
+        collapsed: true
+        fields:
+          - label: Type
+            name: type
+            widget: select
+            options:
+              - Conference
+              - Workshop
+              - Guest Lecture
+              - Seminar
+              - Keynote
+              - Panel
+              - Other
+          - label: Title
+            name: title
+            widget: string
+          - label: Role
+            name: role
+            widget: string
+            hint: "For example: Presenter, Facilitator, or Guest Lecturer."
+          - label: Host or organiser
+            name: host
+            widget: string
+          - label: Location
+            name: location
+            widget: string
+            hint: "For example: City, Country."
+          - label: Year
+            name: year
+            widget: string
+          - label: Event photograph
+            name: image
+            widget: image
+            required: false
+            hint: Optional. Without a photo, the site shows a designed placeholder panel.
+          - label: Photograph alt text
+            name: imageAlt
+            widget: string
+            required: false
+            hint: Describe the photo for screen readers.
+
+      - label: Professional memberships
+        name: memberships
+        widget: list
+        label_singular: Membership
+        summary: "{{organization}}"
+        collapsed: true
+        fields:
+          - label: Organisation
+            name: organization
+            widget: string
+          - label: Role
+            name: role
+            widget: string
+          - label: Period
+            name: period
+            widget: string
+            hint: "For example: 2022–Present."
+
+  # -------------------------------------------------------------------------
+  # PROFESSIONAL PROFILES
+  # -------------------------------------------------------------------------
+  - name: profiles
+    label: Professional Profiles
+    file: src/content/profiles.json
+    fields:
+      - label: Profile links
+        name: items
+        widget: list
+        label_singular: Profile
+        summary: "{{name}}"
+        collapsed: true
+        fields:
+          - label: Platform key
+            name: id
+            widget: string
+            hint: "Stable key used for the tile, e.g. google-scholar, orcid, researchgate, linkedin, academia, institution."
+          - label: Platform name
+            name: name
+            widget: string
+          - label: Handle or username
+            name: handle
+            widget: string
+            required: false
+          - label: Profile URL
+            name: url
+            widget: string
+            required: false
+            hint: Full https:// URL. Profiles without a valid URL are hidden automatically.
+          - label: Description
+            name: description
+            widget: text
+
+# ---------------------------------------------------------------------------
+# PUBLICATIONS (one JSON file per entry)
+# ---------------------------------------------------------------------------
+collections:
+  - name: publications
+    label: Publications
+    label_singular: Publication
+    folder: src/content/publications
+    create: true
+    extension: json
+    identifier_field: title
+    summary: "{{title}} — {{year}}"
+    sortable_fields: [year, title]
+    slug: "{{year}}-{{slug}}"
+    fields:
+      - label: Category
+        name: category
+        widget: select
+        options:
+          - label: Journal Article
+            value: journal
+          - label: Conference Paper
+            value: conference
+          - label: Book / Book Chapter
+            value: book
+          - label: Research Report
+            value: report
+      - label: Title
+        name: title
+        widget: string
+      - label: Authors
+        name: authors
+        widget: list
+        label_singular: Author
+        field:
+          label: Author
+          name: author
+          widget: string
+        hint: List authors in publication order. Use the name exactly as it should appear.
+      - label: Year
+        name: year
+        widget: number
+        value_type: int
+        min: 1900
+        max: 2100
+      - label: Journal, conference, or publisher
+        name: venue
+        widget: string
+        hint: "For example: JOURNAL_NAME · Volume XX, Issue X, pp. XX–XX."
+      - label: Abstract
+        name: abstract
+        widget: text
+        hint: A short summary. Plain text only; no HTML.
+      - label: Keywords
+        name: keywords
+        widget: list
+        label_singular: Keyword
+        field:
+          label: Keyword
+          name: keyword
+          widget: string
+      - label: DOI
+        name: doi
+        widget: string
+        required: false
+        hint: Raw DOI (10.xxxx/...) or a full https://doi.org/... URL. Leave blank if unknown.
+      - label: External URL
+        name: url
+        widget: string
+        required: false
+        hint: Full https:// link to the publisher page. Leave blank to hide the button.
+      - label: PDF
+        name: pdf
+        widget: file
+        required: false
+        accept: application/pdf,.pdf
+        hint: Upload the accepted manuscript or published PDF. Leave blank if unavailable.
+      - label: Sample placeholder
+        name: isSample
+        widget: boolean
+        default: false
+        hint: Mark template records so visitors see the "Sample placeholder" label. Turn off for real publications.

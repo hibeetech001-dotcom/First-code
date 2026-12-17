@@ -1,0 +1,70 @@
+{
+  "courses": [
+    {
+      "code": "COURSE_CODE_101",
+      "title": "Course Title Placeholder",
+      "level": "Undergraduate",
+      "description": "A concise overview of the course, its central questions, and what students should be able to do by the end of the module.",
+      "topics": [
+        "FOUNDATIONAL_TOPIC",
+        "CORE_CONCEPT",
+        "APPLIED_PRACTICE"
+      ],
+      "icon": "book-open"
+    },
+    {
+      "code": "COURSE_CODE_202",
+      "title": "Course Title Placeholder",
+      "level": "Undergraduate",
+      "description": "Describe the scope of the module, its theoretical grounding, and the methods or skills students develop through assessments.",
+      "topics": [
+        "THEORY_AND_METHOD",
+        "CASE_STUDIES",
+        "RESEARCH_SKILLS"
+      ],
+      "icon": "microscope"
+    },
+    {
+      "code": "COURSE_CODE_305",
+      "title": "Course Title Placeholder",
+      "level": "Postgraduate",
+      "description": "Summarise the advanced content of the course, including seminar themes, analytical approaches, and expected research outputs.",
+      "topics": [
+        "ADVANCED_TOPIC",
+        "CRITICAL_ANALYSIS",
+        "SEMINAR_RESEARCH"
+      ],
+      "icon": "chart-column"
+    },
+    {
+      "code": "COURSE_CODE_410",
+      "title": "Course Title Placeholder",
+      "level": "Postgraduate",
+      "description": "Outline the focus of this specialist module, its interdisciplinary connections, and how it prepares students for independent work.",
+      "topics": [
+        "SPECIALIST_FIELD",
+        "RESEARCH_DESIGN",
+        "PROFESSIONAL_APPLICATION"
+      ],
+      "icon": "scale"
+    }
+  ],
+  "approachIntro": "A consistent approach to learning design, student support, and research supervision.",
+  "approach": [
+    {
+      "title": "Teaching Methodology",
+      "icon": "lightbulb",
+      "description": "Research-informed and student-centred teaching that combines seminars, structured problem-solving, and formative feedback."
+    },
+    {
+      "title": "Student Mentorship",
+      "icon": "users",
+      "description": "Accessible academic guidance that helps students build confidence, clarify goals, and develop scholarly habits."
+    },
+    {
+      "title": "Project Supervision",
+      "icon": "clipboard-check",
+      "description": "Structured supervision of dissertations and research projects, from framing a question through to ethical conduct and dissemination."
+    }
+  ]
+}

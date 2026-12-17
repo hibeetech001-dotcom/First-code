@@ -1,0 +1,20 @@
+{
+  "category": "report",
+  "title": "Sample Placeholder: Research Report Title",
+  "authors": [
+    "FULL_NAME",
+    "CO_AUTHOR_NAME"
+  ],
+  "year": 2022,
+  "venue": "COMMISSIONING_BODY_OR_INSTITUTION · Report Series XX",
+  "abstract": "Sample record for layout preview only. Replace this text with the purpose, scope, and main recommendations of the report.",
+  "keywords": [
+    "research report",
+    "policy",
+    "sample record"
+  ],
+  "doi": "",
+  "url": "",
+  "pdf": "",
+  "isSample": true
+}

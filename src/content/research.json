@@ -1,0 +1,60 @@
+{
+  "interests": [
+    {
+      "title": "PRIMARY_RESEARCH_AREA",
+      "tag": "Primary area",
+      "icon": "microscope",
+      "description": "Lead research theme. Replace with a concise statement of the questions, methods, and significance of this area."
+    },
+    {
+      "title": "SECONDARY_RESEARCH_AREA",
+      "tag": "Primary area",
+      "icon": "globe",
+      "description": "Second core theme. Describe how this line of enquiry complements and extends the primary research area."
+    },
+    {
+      "title": "INTERDISCIPLINARY_THEME",
+      "tag": "Emerging interest",
+      "icon": "network",
+      "description": "Cross-cutting interest. Use this card for collaborations that connect your field with adjacent disciplines."
+    },
+    {
+      "title": "METHODOLOGY_OR_APPLIED_AREA",
+      "tag": "Applied focus",
+      "icon": "chart-column",
+      "description": "Methods, translation, or applied work. Summarise the approaches and settings that shape your research practice."
+    }
+  ],
+  "projects": [
+    {
+      "title": "CURRENT_PROJECT_TITLE_1",
+      "status": "In progress",
+      "description": "One-line summary of the project question, scope, or intended output."
+    },
+    {
+      "title": "CURRENT_PROJECT_TITLE_2",
+      "status": "In progress",
+      "description": "One-line summary of the project question, scope, or intended output."
+    },
+    {
+      "title": "CURRENT_PROJECT_TITLE_3",
+      "status": "Planned",
+      "description": "One-line summary of the project question, scope, or intended output."
+    }
+  ],
+  "objectives": [
+    "Advance theoretical and empirical understanding of PRIMARY_RESEARCH_AREA.",
+    "Develop rigorous, transparent methods in METHODOLOGY_AREA.",
+    "Translate findings into teaching, policy, and professional practice.",
+    "Support early-career researchers and postgraduate students through collaborative inquiry."
+  ],
+  "collaboration": {
+    "text": "I welcome conversations with researchers, institutions, and practitioners who share an interest in the themes above. Areas of particular interest include:",
+    "areas": [
+      "JOINT_GRANTS",
+      "CO_AUTHORSHIP",
+      "POSTGRADUATE_CO_SUPERVISION",
+      "POLICY_AND_PRACTICE_PARTNERSHIPS"
+    ]
+  }
+}

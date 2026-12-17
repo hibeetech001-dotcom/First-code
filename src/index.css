@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+ * Design tokens (Tailwind v4 @theme)
+ * Palette: Deep Navy #142B4A · Royal Blue #2563EB · Muted Gold #C5A15A
+ *          White #FFFFFF · Light Grey #F5F7FA · Dark Charcoal #252B36
+ * ------------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-display: "Playfair Display", "Iowan Old Style", "Palatino Linotype",
+    Georgia, serif;
+
+  --color-navy-950: #0a182b;
+  --color-navy-900: #0f223d;
+  --color-navy-800: #142b4a;
+  --color-navy-700: #1d3c64;
+  --color-navy-600: #294f80;
+  --color-navy-100: #dce6f2;
+
+  --color-royal-50: #eef4ff;
+  --color-royal-100: #dbe7ff;
+  --color-royal-200: #bfd3ff;
+  --color-royal-300: #93b4ff;
+  --color-royal-500: #3b82f6;
+  --color-royal-600: #2563eb;
+  --color-royal-700: #1d4ed8;
+
+  --color-gold-50: #fbf8f1;
+  --color-gold-100: #f4ecd9;
+  --color-gold-200: #e8d7b4;
+  --color-gold-300: #dcc08c;
+  --color-gold-400: #d2b070;
+  --color-gold-500: #c5a15a;
+  --color-gold-600: #a98745;
+  --color-gold-700: #80632e;
+
+  --color-ink: #252b36;
+  --color-muted: #4b5565;
+  --color-mist: #f5f7fa;
+  --color-line: #e3e8f0;
+  --color-cream: #f7f3eb;
+
+  --shadow-soft: 0 1px 2px rgba(20, 43, 74, 0.04),
+    0 8px 24px -14px rgba(20, 43, 74, 0.14);
+  --shadow-card: 0 1px 2px rgba(20, 43, 74, 0.05),
+    0 16px 40px -22px rgba(20, 43, 74, 0.22);
+  --shadow-lift: 0 2px 4px rgba(20, 43, 74, 0.05),
+    0 26px 54px -24px rgba(20, 43, 74, 0.28);
+}
+
+/* ---------------------------------------------------------------------------
+ * Base styles
+ * ------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    overflow-x: clip;
+    /* Placeholder tokens such as PRIMARY_RESEARCH_AREA are unbroken strings.
+       Allow them to wrap instead of widening grid/flex layouts on small screens. */
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 0;
+    color: var(--color-navy-800);
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-royal-600);
+    outline-offset: 3px;
+  }
+
+  .section-dark :focus-visible,
+  .site-footer :focus-visible {
+    outline-color: var(--color-royal-200);
+  }
+
+  ::selection {
+    background-color: var(--color-gold-500);
+    color: var(--color-navy-900);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Layout helpers
+ * ------------------------------------------------------------------------- */
+.container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-page {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-page {
+    padding-inline: 3rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Decorative backgrounds
+ * ------------------------------------------------------------------------- */
+.bg-blueprint {
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.bg-blueprint-light {
+  background-image: linear-gradient(
+      to right,
+      rgba(20, 43, 74, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(20, 43, 74, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(
+      52% 58% at 82% 16%,
+      rgba(37, 99, 235, 0.3) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      42% 48% at 6% 96%,
+      rgba(197, 161, 90, 0.16) 0%,
+      transparent 70%
+    );
+}
+
+.contact-glow {
+  background:
+    radial-gradient(
+      46% 60% at 8% 8%,
+      rgba(37, 99, 235, 0.22) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      38% 52% at 96% 92%,
+      rgba(197, 161, 90, 0.14) 0%,
+      transparent 72%
+    );
+}
+
+/* ---------------------------------------------------------------------------
+ * Scroll reveal (used by <Reveal />)
+ * ------------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------------------------------------------------------------------------
+ * Small animations
+ * ------------------------------------------------------------------------- */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mobile-panel {
+  animation: panel-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-enter {
+  animation: card-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes float-subtle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.float-subtle {
+  animation: float-subtle 7s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------------------------
+ * Reduced motion
+ * ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .mobile-panel,
+  .card-enter,
+  .float-subtle {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

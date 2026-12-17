@@ -1,0 +1,20 @@
+{
+  "category": "conference",
+  "title": "Sample Placeholder: Conference Paper Title",
+  "authors": [
+    "FULL_NAME",
+    "CO_AUTHOR_NAME"
+  ],
+  "year": 2022,
+  "venue": "CONFERENCE_NAME · CITY, COUNTRY",
+  "abstract": "Sample record for layout preview only. Replace this text with a short description of the presented paper and its key contribution.",
+  "keywords": [
+    "conference paper",
+    "applied research",
+    "sample record"
+  ],
+  "doi": "",
+  "url": "",
+  "pdf": "",
+  "isSample": true
+}

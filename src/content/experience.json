@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "position": "ACADEMIC_TITLE",
+      "institution": "UNIVERSITY",
+      "department": "DEPARTMENT",
+      "type": "Academic Appointment",
+      "start": "YYYY",
+      "end": "Present",
+      "responsibilities": [
+        "Teach and assess undergraduate and postgraduate modules in [SUBJECT_AREA].",
+        "Supervise [NUMBER] postgraduate research projects and contribute to thesis examination.",
+        "Contribute to curriculum design, quality assurance, and departmental committees."
+      ]
+    },
+    {
+      "position": "PREVIOUS_ACADEMIC_ROLE",
+      "institution": "PREVIOUS_INSTITUTION",
+      "department": "DEPARTMENT",
+      "type": "Previous Appointment",
+      "start": "YYYY",
+      "end": "YYYY",
+      "responsibilities": [
+        "Delivered modules in [SUBJECT_AREA] and developed [TEACHING_RESOURCE_OR_INITIATIVE].",
+        "Maintained an active research programme in [RESEARCH_AREA].",
+        "Provided academic advising and pastoral support to [STUDENT_GROUP]."
+      ]
+    },
+    {
+      "position": "RESEARCH_POSITION_TITLE",
+      "institution": "RESEARCH_INSTITUTION",
+      "department": "RESEARCH_GROUP_OR_CENTRE",
+      "type": "Research Role",
+      "start": "YYYY",
+      "end": "YYYY",
+      "responsibilities": [
+        "Contributed to [RESEARCH_PROJECT_TITLE], focusing on [PROJECT_COMPONENT].",
+        "Prepared publications, reports, and presentations for academic and non-academic audiences.",
+        "Collaborated with partners across [PARTNER_OR_DISCIPLINE]."
+      ]
+    },
+    {
+      "position": "ACADEMIC_LEADERSHIP_ROLE",
+      "institution": "INSTITUTION_NAME",
+      "department": "PROGRAMME_OR_COMMITTEE",
+      "type": "Leadership & Service",
+      "start": "YYYY",
+      "end": "YYYY",
+      "responsibilities": [
+        "Coordinated [PROGRAMME_OR_COMMITTEE] and supported colleagues in [AREA_OF_WORK].",
+        "Led [INITIATIVE] to improve [OUTCOME].",
+        "Represented the department on [COMMITTEE_OR_BOARD]."
+      ]
+    }
+  ]
+}

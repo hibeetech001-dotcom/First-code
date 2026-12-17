@@ -1,0 +1,61 @@
+{
+  "events": [
+    {
+      "type": "Conference",
+      "title": "CONFERENCE_PRESENTATION_TITLE",
+      "role": "PRESENTER_ROLE",
+      "host": "CONFERENCE_NAME",
+      "location": "CITY, COUNTRY",
+      "year": "YYYY",
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "type": "Workshop",
+      "title": "WORKSHOP_TITLE_OR_TOPIC",
+      "role": "FACILITATOR_OR_PARTICIPANT_ROLE",
+      "host": "WORKSHOP_ORGANISER",
+      "location": "CITY, COUNTRY",
+      "year": "YYYY",
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "type": "Guest Lecture",
+      "title": "GUEST_LECTURE_TITLE",
+      "role": "GUEST_LECTURER_ROLE",
+      "host": "HOST_INSTITUTION",
+      "location": "CITY, COUNTRY",
+      "year": "YYYY",
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "type": "Seminar",
+      "title": "SEMINAR_TITLE_OR_TOPIC",
+      "role": "SEMINAR_ROLE",
+      "host": "DEPARTMENT_OR_CENTRE",
+      "location": "CITY, COUNTRY",
+      "year": "YYYY",
+      "image": "",
+      "imageAlt": ""
+    }
+  ],
+  "memberships": [
+    {
+      "organization": "PROFESSIONAL_ASSOCIATION_NAME",
+      "role": "MEMBER_OR_OFFICER_ROLE",
+      "period": "YYYY–Present"
+    },
+    {
+      "organization": "PROFESSIONAL_ASSOCIATION_NAME",
+      "role": "MEMBER_OR_OFFICER_ROLE",
+      "period": "YYYY–YYYY"
+    },
+    {
+      "organization": "RESEARCH_NETWORK_OR_COMMITTEE",
+      "role": "MEMBER_ROLE",
+      "period": "YYYY–Present"
+    }
+  ]
+}

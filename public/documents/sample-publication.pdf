@@ -1,0 +1,86 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [8 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Length 3525 >>
+stream
+q 0.08 0.17 0.29 rg 0 823.89 595.28 18 re f Q
+q 0.98 0.96 0.93 rg 58 757.89 250 22 re f Q
+q 0.77 0.63 0.35 RG 0.8 w 58 757.89 250 22 re S Q
+BT /F4 7.2 Tf 0.5 0.39 0.18 rg 0.8 Tc 1 0 0 1 70 764.89 Tm (SAMPLE PLACEHOLDER ∑ NOT A REAL PUBLICATION) Tj ET
+BT /F1 22 Tf 0.08 0.17 0.29 rg 0 Tc 1 0 0 1 58 719.89 Tm (Sample Placeholder: Journal Article Title) Tj ET
+BT /F4 10 Tf 0.14 0.17 0.21 rg 0 Tc 1 0 0 1 58 684.89 Tm (FULL_NAME, CO_AUTHOR_NAME) Tj ET
+BT /F2 10 Tf 0.29 0.33 0.4 rg 0 Tc 1 0 0 1 58 668.89 Tm (JOURNAL_NAME ∑ Volume XX, Issue X, pp. XXXX ∑ 2025) Tj ET
+q 0.89 0.91 0.94 RG 1 w 58 650.89 m 537.28 650.89 l S Q
+BT /F4 9.5 Tf 0.08 0.17 0.29 rg 1.6 Tc 1 0 0 1 58 620.89 Tm (ABSTRACT) Tj ET
+q 0.77 0.63 0.35 rg 58 612.89 26 2 re f Q
+BT /F3 10.4 Tf 0.14 0.17 0.21 rg 0 Tc 1 0 0 1 58 594.89 Tm (This is a sample placeholder record from the academic portfolio template. It) Tj ET
+BT /F3 10.4 Tf 0.14 0.17 0.21 rg 0 Tc 1 0 0 1 58 577.89 Tm (demonstrates how a publication appears when a title, author list, year, venue, abstract,) Tj ET
+BT /F3 10.4 Tf 0.14 0.17 0.21 rg 0 Tc 1 0 0 1 58 560.89 Tm (keywords, and download button are provided. It does not describe a real study and should) Tj ET
+BT /F3 10.4 Tf 0.14 0.17 0.21 rg 0 Tc 1 0 0 1 58 543.89 Tm (not be cited.) Tj ET
+BT /F3 10.4 Tf 0.29 0.33 0.4 rg 0 Tc 1 0 0 1 58 514.89 Tm (Replace this PDF and the sample record in src/data/lecturerData.js with the full) Tj ET
+BT /F3 10.4 Tf 0.29 0.33 0.4 rg 0 Tc 1 0 0 1 58 497.89 Tm (citation, abstract, DOI, external link, and PDF of a real publication. Only fields with) Tj ET
+BT /F3 10.4 Tf 0.29 0.33 0.4 rg 0 Tc 1 0 0 1 58 480.89 Tm (verified values are shown on the website.) Tj ET
+q 0.96 0.97 0.98 rg 58 257.89 479.28 178 re f Q
+q 0.89 0.91 0.94 RG 1 w 58 257.89 479.28 178 re S Q
+BT /F4 9 Tf 0.08 0.17 0.29 rg 1.4 Tc 1 0 0 1 76 409.89 Tm (PUBLICATION DETAILS) Tj ET
+q 0.89 0.91 0.94 RG 1 w 76 397.89 m 519.28 397.89 l S Q
+BT /F4 9 Tf 0.29 0.33 0.4 rg 0 Tc 1 0 0 1 76 377.89 Tm (Category) Tj ET
+BT /F3 9.4 Tf 0.14 0.17 0.21 rg 0 Tc 1 0 0 1 198 377.89 Tm (Journal Article \(Sample\)) Tj ET
+q 0.89 0.91 0.94 RG 0.6 w 76 367.89 m 519.28 367.89 l S Q
+BT /F4 9 Tf 0.29 0.33 0.4 rg 0 Tc 1 0 0 1 76 353.89 Tm (Authors) Tj ET
+BT /F3 9.4 Tf 0.14 0.17 0.21 rg 0 Tc 1 0 0 1 198 353.89 Tm (FULL_NAME, CO_AUTHOR_NAME) Tj ET
+q 0.89 0.91 0.94 RG 0.6 w 76 343.89 m 519.28 343.89 l S Q
+BT /F4 9 Tf 0.29 0.33 0.4 rg 0 Tc 1 0 0 1 76 329.89 Tm (Year) Tj ET
+BT /F3 9.4 Tf 0.14 0.17 0.21 rg 0 Tc 1 0 0 1 198 329.89 Tm (2025) Tj ET
+q 0.89 0.91 0.94 RG 0.6 w 76 319.89 m 519.28 319.89 l S Q
+BT /F4 9 Tf 0.29 0.33 0.4 rg 0 Tc 1 0 0 1 76 305.89 Tm (Venue) Tj ET
+BT /F3 9.4 Tf 0.14 0.17 0.21 rg 0 Tc 1 0 0 1 198 305.89 Tm (JOURNAL_NAME ∑ Volume XX, Issue X) Tj ET
+q 0.89 0.91 0.94 RG 0.6 w 76 295.89 m 519.28 295.89 l S Q
+BT /F4 9 Tf 0.29 0.33 0.4 rg 0 Tc 1 0 0 1 76 281.89 Tm (DOI / Link) Tj ET
+BT /F3 9.4 Tf 0.14 0.17 0.21 rg 0 Tc 1 0 0 1 198 281.89 Tm (Not provided for sample placeholder) Tj ET
+q 0.89 0.91 0.94 RG 0.6 w 76 271.89 m 519.28 271.89 l S Q
+BT /F4 9 Tf 0.29 0.33 0.4 rg 0 Tc 1 0 0 1 76 257.89 Tm (Keywords) Tj ET
+BT /F3 9.4 Tf 0.14 0.17 0.21 rg 0 Tc 1 0 0 1 198 257.89 Tm (journal article ∑ primary research area ∑ sample record) Tj ET
+q 0.89 0.91 0.94 RG 0.6 w 76 247.89 m 519.28 247.89 l S Q
+q 0.08 0.17 0.29 rg 0 0 595.28 10 re f Q
+BT /F3 8 Tf 0.29 0.33 0.4 rg 0 Tc 1 0 0 1 58 40 Tm (Academic Portfolio ∑ Sample Publication Placeholder) Tj ET
+BT /F3 8 Tf 0.5 0.39 0.18 rg 0 Tc 1 0 0 1 537.28 40 Tm (Not a real publication) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 7 0 R >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000219 00000 n 
+0000000318 00000 n 
+0000000415 00000 n 
+0000000517 00000 n 
+0000004094 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info << /Title (Sample Publication Placeholder) /Producer (Academic Portfolio Template) >> >>
+startxref
+4256
+%%EOF

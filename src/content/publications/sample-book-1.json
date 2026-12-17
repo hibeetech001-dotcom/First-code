@@ -1,0 +1,19 @@
+{
+  "category": "book",
+  "title": "Sample Placeholder: Book or Book Chapter Title",
+  "authors": [
+    "FULL_NAME"
+  ],
+  "year": 2024,
+  "venue": "PUBLISHER_NAME · Book Title Placeholder, pp. XX–XX",
+  "abstract": "Sample record for layout preview only. Replace this text with a concise overview of the book or chapter and its central argument.",
+  "keywords": [
+    "book chapter",
+    "monograph",
+    "sample record"
+  ],
+  "doi": "",
+  "url": "",
+  "pdf": "",
+  "isSample": true
+}

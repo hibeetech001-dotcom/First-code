@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="portraitTitle portraitDesc">
+  <title id="portraitTitle">Portrait placeholder</title>
+  <desc id="portraitDesc">A stylised editorial illustration of an academic wearing glasses and a navy blazer, set against a warm cream background with a gold disc and architectural arches.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F2EDE3"/>
+      <stop offset="0.55" stop-color="#E9E1D2"/>
+      <stop offset="1" stop-color="#DCD0BC"/>
+    </linearGradient>
+    <linearGradient id="jacket" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#214873"/>
+      <stop offset="0.55" stop-color="#173457"/>
+      <stop offset="1" stop-color="#0D2039"/>
+    </linearGradient>
+    <linearGradient id="lapel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2B5588"/>
+      <stop offset="1" stop-color="#1B3C64"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0.2" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#EAC09B"/>
+      <stop offset="0.6" stop-color="#D9A47E"/>
+      <stop offset="1" stop-color="#C48B66"/>
+    </linearGradient>
+    <linearGradient id="neck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C58E6A"/>
+      <stop offset="1" stop-color="#D9A57F"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FCFBF8"/>
+      <stop offset="1" stop-color="#E8E2D8"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A182B" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0A182B" stop-opacity="0.35"/>
+    </linearGradient>
+    <pattern id="grain" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M0 26 L26 0" stroke="#142B4A" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#grain)"/>
+
+  <!-- Architectural arches -->
+  <path d="M92 1000 V396 A308 308 0 0 1 708 396 V1000" fill="none" stroke="#142B4A" stroke-opacity="0.08" stroke-width="2"/>
+  <path d="M132 1000 V404 A268 268 0 0 1 668 404 V1000" fill="none" stroke="#142B4A" stroke-opacity="0.06" stroke-width="2"/>
+
+  <!-- Gold disc and fine ring -->
+  <circle cx="592" cy="252" r="182" fill="none" stroke="#142B4A" stroke-opacity="0.12" stroke-width="1.5"/>
+  <circle cx="592" cy="252" r="148" fill="#D2B070"/>
+  <circle cx="592" cy="252" r="148" fill="url(#grain)" opacity="0.6"/>
+
+  <!-- Quiet bookshelf lines at lower edges -->
+  <g opacity="0.9">
+    <rect x="38" y="874" width="24" height="126" rx="3" fill="#142B4A" opacity="0.2"/>
+    <rect x="66" y="894" width="18" height="106" rx="3" fill="#C5A15A" opacity="0.75"/>
+    <rect x="88" y="860" width="20" height="140" rx="3" fill="#2563EB" opacity="0.24"/>
+    <rect x="716" y="900" width="22" height="100" rx="3" fill="#142B4A" opacity="0.16"/>
+    <rect x="742" y="872" width="16" height="128" rx="3" fill="#C5A15A" opacity="0.6"/>
+  </g>
+
+  <!-- Figure: jacket body -->
+  <path d="M112 1000 C118 842 212 730 330 682 L340 660 L400 895 L460 660 L470 682 C588 730 682 842 688 1000 Z" fill="url(#jacket)"/>
+  <path d="M170 1000 C178 848 238 758 312 712" fill="none" stroke="#4C79AD" stroke-opacity="0.24" stroke-width="4" stroke-linecap="round"/>
+  <path d="M648 1000 C640 856 594 772 532 722" fill="none" stroke="#081729" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Shirt -->
+  <path d="M340 656 L460 656 L400 905 Z" fill="url(#shirt)"/>
+  <path d="M371 700 L400 905 L429 700" fill="none" stroke="#D6CFC2" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- Neck -->
+  <path d="M350 548 C354 604 350 640 334 668 L466 668 C450 640 446 604 450 548 Z" fill="url(#neck)"/>
+  <path d="M350 558 C374 600 426 600 450 558 L450 548 L350 548 Z" fill="#8C593D" opacity="0.34"/>
+
+  <!-- Collar -->
+  <path d="M338 656 L378 688 L362 724 L328 678 Z" fill="#FFFFFF" stroke="#D8D1C5" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M462 656 L422 688 L438 724 L472 678 Z" fill="#FFFFFF" stroke="#D8D1C5" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Lapels -->
+  <path d="M330 682 L374 724 L352 758 L388 774 L374 884 L288 706 Z" fill="url(#lapel)" stroke="#3D6B9F" stroke-opacity="0.35" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M470 682 L426 724 L448 758 L412 774 L426 884 L512 706 Z" fill="url(#lapel)" stroke="#3D6B9F" stroke-opacity="0.25" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Pocket square -->
+  <path d="M520 792 L544 778 L568 792 L558 806 L530 806 Z" fill="#C5A15A"/>
+  <path d="M516 806 L574 806" stroke="#0B1B31" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Closure button and seam -->
+  <path d="M400 908 L400 1000" stroke="#091829" stroke-opacity="0.38" stroke-width="3"/>
+  <circle cx="400" cy="902" r="7" fill="#0B1B31"/>
+  <circle cx="398" cy="900" r="2" fill="#D2B070" opacity="0.7"/>
+
+  <!-- Ears -->
+  <ellipse cx="276" cy="430" rx="21" ry="31" fill="#D19872"/>
+  <ellipse cx="524" cy="430" rx="21" ry="31" fill="#C68D68"/>
+  <path d="M270 420 C264 428 265 442 272 450" fill="none" stroke="#A66F50" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M530 420 C536 428 535 442 528 450" fill="none" stroke="#9D6749" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Face -->
+  <path d="M400 262 C480 262 522 326 522 412 C522 500 470 580 400 600 C330 580 278 500 278 412 C278 326 320 262 400 262 Z" fill="url(#skin)"/>
+  <path d="M472 318 C508 356 518 410 512 462 C504 526 466 574 418 592 C470 566 498 500 498 426 C498 382 488 344 472 318 Z" fill="#B57B58" opacity="0.22"/>
+
+  <!-- Cheeks -->
+  <ellipse cx="322" cy="484" rx="24" ry="12" fill="#C98262" opacity="0.24"/>
+  <ellipse cx="478" cy="484" rx="24" ry="12" fill="#C98262" opacity="0.24"/>
+
+  <!-- Hair -->
+  <path d="M273 436 C248 336 294 240 392 228 C482 218 548 286 529 444 C518 392 498 346 460 316 C420 342 366 360 314 382 C296 394 282 414 273 436 Z" fill="#22262E"/>
+  <path d="M279 402 C280 422 282 440 286 456 C292 438 296 418 300 400 Z" fill="#22262E"/>
+  <path d="M521 402 C520 422 518 440 514 456 C508 438 504 418 500 400 Z" fill="#22262E"/>
+  <path d="M330 292 C368 262 428 252 476 272" fill="none" stroke="#3A404C" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M310 316 C340 288 382 272 422 270" fill="none" stroke="#3A404C" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Eyebrows -->
+  <path d="M330 388 C344 379 364 378 379 384" fill="none" stroke="#2B2F38" stroke-width="6" stroke-linecap="round"/>
+  <path d="M470 388 C456 379 436 378 421 384" fill="none" stroke="#2B2F38" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Eyes -->
+  <path d="M333 423 C344 412 360 412 370 422" fill="none" stroke="#2B2A2E" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M430 422 C440 412 456 412 467 423" fill="none" stroke="#2B2A2E" stroke-width="4.5" stroke-linecap="round"/>
+  <ellipse cx="351" cy="425" rx="6.5" ry="7" fill="#33281F"/>
+  <ellipse cx="449" cy="425" rx="6.5" ry="7" fill="#33281F"/>
+  <circle cx="353" cy="422" r="1.8" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="451" cy="422" r="1.8" fill="#FFFFFF" opacity="0.8"/>
+
+  <!-- Nose -->
+  <path d="M400 438 C398 456 392 474 396 482 C400 488 410 487 414 481" fill="none" stroke="#A56E51" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M397 487 C400 489 404 489 407 487" fill="none" stroke="#A56E51" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Mouth -->
+  <path d="M378 520 C392 534 414 534 429 519" fill="none" stroke="#8F4F44" stroke-width="5" stroke-linecap="round"/>
+  <path d="M392 540 C398 543 406 543 412 540" fill="none" stroke="#B87464" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Round gold glasses -->
+  <g fill="none" stroke="#C5A15A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="350" cy="424" r="42" fill="#FFFFFF" fill-opacity="0.08"/>
+    <circle cx="450" cy="424" r="42" fill="#FFFFFF" fill-opacity="0.08"/>
+    <path d="M392 421 C398 412 402 412 408 421"/>
+    <path d="M308 416 L278 408"/>
+    <path d="M492 416 L522 408"/>
+  </g>
+  <path d="M327 406 C334 396 346 391 358 391" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round"/>
+  <path d="M427 406 C434 396 446 391 458 391" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Soft bottom shade -->
+  <rect x="0" y="760" width="800" height="240" fill="url(#shade)"/>
+</svg>

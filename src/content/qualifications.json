@@ -1,0 +1,49 @@
+{
+  "degrees": [
+    {
+      "degree": "Doctor of Philosophy (PhD)",
+      "field": "FIELD_OF_STUDY",
+      "institution": "UNIVERSITY_NAME",
+      "year": "YYYY",
+      "details": "Thesis: [THESIS_TITLE]. Specialisation: [SPECIALISATION]."
+    },
+    {
+      "degree": "Master’s Degree",
+      "field": "FIELD_OF_STUDY",
+      "institution": "UNIVERSITY_NAME",
+      "year": "YYYY",
+      "details": "Dissertation: [DISSERTATION_TITLE]."
+    },
+    {
+      "degree": "Bachelor’s Degree",
+      "field": "FIELD_OF_STUDY",
+      "institution": "UNIVERSITY_NAME",
+      "year": "YYYY",
+      "details": "Graduated with [HONOURS_CLASSIFICATION]."
+    }
+  ],
+  "certifications": [
+    {
+      "title": "CERTIFICATION_NAME",
+      "issuer": "ISSUING_ORGANISATION",
+      "year": "YYYY"
+    },
+    {
+      "title": "CERTIFICATION_NAME",
+      "issuer": "ISSUING_ORGANISATION",
+      "year": "YYYY"
+    }
+  ],
+  "training": [
+    {
+      "title": "WORKSHOP_OR_TRAINING_TITLE",
+      "provider": "PROVIDER_OR_INSTITUTION",
+      "year": "YYYY"
+    },
+    {
+      "title": "WORKSHOP_OR_TRAINING_TITLE",
+      "provider": "PROVIDER_OR_INSTITUTION",
+      "year": "YYYY"
+    }
+  ]
+}

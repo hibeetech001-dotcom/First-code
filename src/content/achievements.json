@@ -1,0 +1,52 @@
+{
+  "items": [
+    {
+      "category": "Academic Award",
+      "title": "ACADEMIC_AWARD_TITLE",
+      "year": "YYYY",
+      "awardingBody": "AWARDING_BODY",
+      "description": "Recognised for [CONTRIBUTION_OR_RESEARCH_OUTPUT].",
+      "icon": "award"
+    },
+    {
+      "category": "Scholarship",
+      "title": "SCHOLARSHIP_NAME",
+      "year": "YYYY",
+      "awardingBody": "FUNDING_BODY",
+      "description": "Awarded to support [PROGRAMME_OR_RESEARCH_STAGE].",
+      "icon": "graduation-cap"
+    },
+    {
+      "category": "Research Grant",
+      "title": "RESEARCH_GRANT_TITLE",
+      "year": "YYYY",
+      "awardingBody": "FUNDING_AGENCY",
+      "description": "Funding for [PROJECT_TITLE_OR_AIM].",
+      "icon": "hand-coins"
+    },
+    {
+      "category": "Professional Recognition",
+      "title": "PROFESSIONAL_RECOGNITION_TITLE",
+      "year": "YYYY",
+      "awardingBody": "PROFESSIONAL_BODY",
+      "description": "Honour for [SERVICE_OR_CONTRIBUTION].",
+      "icon": "badge-check"
+    },
+    {
+      "category": "Academic Leadership",
+      "title": "ACADEMIC_LEADERSHIP_ROLE",
+      "year": "YYYY",
+      "awardingBody": "INSTITUTION_OR_COMMITTEE",
+      "description": "Led [INITIATIVE_OR_COMMITTEE] with responsibility for [OUTCOME].",
+      "icon": "users"
+    },
+    {
+      "category": "Notable Contribution",
+      "title": "NOTABLE_CONTRIBUTION_TITLE",
+      "year": "YYYY",
+      "awardingBody": "ORGANISATION_OR_JOURNAL",
+      "description": "Contribution to [FIELD_OR_COMMUNITY_INITIATIVE].",
+      "icon": "trophy"
+    }
+  ]
+}

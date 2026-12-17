@@ -1,0 +1,21 @@
+{
+  "category": "conference",
+  "title": "Sample Placeholder: Conference Paper Title",
+  "authors": [
+    "FULL_NAME",
+    "CO_AUTHOR_NAME",
+    "CO_AUTHOR_NAME"
+  ],
+  "year": 2024,
+  "venue": "CONFERENCE_PROCEEDINGS_NAME · CONFERENCE_NAME, CITY, COUNTRY",
+  "abstract": "Sample record for layout preview only. Replace this text with a short description of the paper, its contribution, and the venue.",
+  "keywords": [
+    "conference paper",
+    "interdisciplinary theme",
+    "sample record"
+  ],
+  "doi": "",
+  "url": "",
+  "pdf": "/documents/sample-publication.pdf",
+  "isSample": true
+}

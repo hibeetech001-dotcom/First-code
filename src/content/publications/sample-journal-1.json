@@ -1,0 +1,20 @@
+{
+  "category": "journal",
+  "title": "Sample Placeholder: Journal Article Title",
+  "authors": [
+    "FULL_NAME",
+    "CO_AUTHOR_NAME"
+  ],
+  "year": 2025,
+  "venue": "JOURNAL_NAME · Volume XX, Issue X, pp. XX–XX",
+  "abstract": "Sample record for layout preview only. Replace this text with the published abstract, summarising the research question, methods, and key findings.",
+  "keywords": [
+    "journal article",
+    "primary research area",
+    "sample record"
+  ],
+  "doi": "",
+  "url": "",
+  "pdf": "/documents/sample-publication.pdf",
+  "isSample": true
+}

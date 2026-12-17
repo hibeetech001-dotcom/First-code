@@ -1,0 +1,40 @@
+{
+  "personal": {
+    "fullName": "FULL_NAME",
+    "initials": "FN",
+    "academicTitle": "ACADEMIC_TITLE",
+    "roleSummary": "Lecturer · Researcher · Academic Professional",
+    "department": "DEPARTMENT",
+    "university": "UNIVERSITY",
+    "yearsOfExperience": "XX",
+    "researchSpecialization": "PRIMARY_RESEARCH_AREA",
+    "profileImage": "/images/portrait-placeholder.svg",
+    "profileImageAlt": "Portrait placeholder for FULL_NAME",
+    "aboutImage": "/images/about-placeholder.svg",
+    "aboutImageAlt": "Academic still-life illustration with books, a notebook, and reading glasses",
+    "cvFile": "/documents/CV_FILE.pdf",
+    "cvFileName": "FULL_NAME_Academic_CV.pdf",
+    "email": "EMAIL_ADDRESS",
+    "phone": "PHONE_NUMBER",
+    "address": "INSTITUTIONAL_ADDRESS",
+    "linkedIn": ""
+  },
+  "hero": {
+    "eyebrow": "Academic Portfolio",
+    "intro": "An academic professional at UNIVERSITY, contributing to teaching, research, and scholarly inquiry within DEPARTMENT. This portfolio brings together a teaching profile, research interests, publications, and professional activities."
+  },
+  "about": {
+    "bio": [
+      "I am FULL_NAME, an ACADEMIC_TITLE at UNIVERSITY, where I teach and conduct research in DEPARTMENT. My work focuses on PRIMARY_RESEARCH_AREA, with a particular interest in how it connects to SECONDARY_RESEARCH_AREA.",
+      "My academic journey includes [DEGREE_HISTORY_SUMMARY] from [INSTITUTIONS]. These experiences shaped my commitment to [TEACHING_VALUES] and to research that connects scholarship with practice.",
+      "At UNIVERSITY, I contribute to [CURRENT_RESPONSIBILITIES]. I welcome collaboration on [COLLABORATION_INTERESTS] and enjoy mentoring students in [MENTORSHIP_AREAS]."
+    ],
+    "expertise": [
+      "PRIMARY_RESEARCH_AREA",
+      "SECONDARY_RESEARCH_AREA",
+      "TEACHING_AREA",
+      "METHODOLOGY_AREA"
+    ],
+    "philosophy": "Scholarship and teaching are mutually reinforcing: the classroom is a place for rigorous inquiry, and research is strengthened by the questions students bring to it."
+  }
+}
