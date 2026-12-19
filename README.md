@@ -142,7 +142,7 @@ The password is never shipped to the browser: Vercel checks a **scrypt hash** st
    ```bash
    npm run hash-password
    ```
-   Copy the entire `scrypt$...` value.
+   Copy the entire `scrypt$...` value. If the hidden prompt is unavailable in your terminal, pass the password as an argument (`npm run hash-password -- "your password"`); this may leave it in your shell history.
 2. Generate a signing secret:
    ```bash
    npm run generate-secret
