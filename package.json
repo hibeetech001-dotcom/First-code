@@ -7,9 +7,15 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "hash-password": "node scripts/hash-password.mjs",
+    "generate-secret": "node scripts/generate-secret.mjs"
+  },
+  "engines": {
+    "node": ">=20.19"
   },
   "dependencies": {
+    "@vercel/functions": "^4.0.5",
     "lucide-react": "^1.93.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

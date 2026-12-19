@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 
-# The content manager is private and should not be indexed.
+# The content manager and sign-in page are private and should not be indexed.
 Disallow: /admin
+Disallow: /login
+Disallow: /api/

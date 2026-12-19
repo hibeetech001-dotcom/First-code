@@ -36,8 +36,13 @@ Then open **http://localhost:5173/admin/index.html** in **Chrome or Edge**, clic
 ## Project structure
 
 ```
+api/                login + logout Vercel functions for the admin gate
+lib/auth.js         signed-session helpers shared by the functions and middleware
+middleware.js       Vercel Routing Middleware that protects /admin
+scripts/            hash-password and generate-secret helpers
 public/
   admin/            Sveltia CMS (index.html + config.yml)
+  login/            email/password sign-in page
   documents/        CV_FILE.pdf and sample-publication.pdf (replace with real files)
   images/           portrait, about visual, and Open Graph cover
   uploads/          CMS uploads (kept in Git with .gitkeep; served at /uploads/...)
@@ -64,8 +69,8 @@ src/
   pages/Home.jsx    section order
   index.css         design tokens, base styles, animations
 index.html          SEO / Open Graph meta tags and Google Fonts
-vercel.json         Vercel build settings and /admin redirects
-.env.example        optional contact endpoint variable
+vercel.json         Vercel build settings, /admin + /login redirects
+.env.example        optional contact endpoint and admin-gate variables
 ```
 
 ---
@@ -117,6 +122,54 @@ This project is already a Git repository connected to GitHub, and local editing 
    ```
 
 Local folder access uses the File System Access API, so it is Chromium-only. The deployed CMS works in all modern browsers. If you copy the project without its `.git` folder, run `git init -b main`, add the remote, and make an initial commit before using local mode.
+
+### Admin login gate (Vercel)
+
+The deployed content manager can be protected by an email/password gate that runs on Vercel — no database and no extra service. It adds:
+
+| Piece | Purpose |
+| --- | --- |
+| `public/login/index.html` | Sign-in page at `/login` |
+| `api/login.js` | Verifies the credentials and sets a signed `HttpOnly` session cookie |
+| `api/logout.js` | Clears the session |
+| `middleware.js` | Redirects `/admin` to `/login` unless the cookie is valid |
+
+The password is never shipped to the browser: Vercel checks a **scrypt hash** stored in an environment variable. Sessions last 12 hours and are signed with `AUTH_SECRET`. Failed attempts are delayed and rate-limited per server instance.
+
+**Set it up once:**
+
+1. Generate a password hash (12+ characters):
+   ```bash
+   npm run hash-password
+   ```
+   Copy the entire `scrypt$...` value.
+2. Generate a signing secret:
+   ```bash
+   npm run generate-secret
+   ```
+3. In **Vercel → Project → Settings → Environment Variables**, add these for **Production** (and **Preview** if you want the gate on preview deployments):
+
+   | Name | Value |
+   | --- | --- |
+   | `ADMIN_EMAIL` | The email you will type at `/login` (case-insensitive) |
+   | `ADMIN_PASSWORD_HASH` | The `scrypt$...` value from step 1 |
+   | `AUTH_SECRET` | The value from step 2 (32+ characters) |
+
+4. Redeploy. Open `https://YOUR-SITE/admin` — you are redirected to `/login`; sign in and the admin loads.
+5. Use the **Sign out** button in the bottom-right of the admin, or visit `/api/logout`, to end the session.
+
+> **Set these before the first deploy.** The middleware fails closed: if the variables are missing, `/admin` redirects to `/login` and sign-in reports that it is not configured.
+
+> **What this does and does not protect:** the gate controls who can load the admin UI. Saving content still uses the GitHub fine-grained token described above — that token is the actual write credential. The public portfolio remains public. The gate is Vercel-specific; on another static host, `/admin` is protected only by GitHub authentication.
+
+**Local development:** `npm run dev` serves the Vite site only — it does not run `middleware.js` or the `api/` functions, so `/admin` stays open on localhost. To exercise the gate locally, install the Vercel CLI, link the project (`npx vercel link`), add the three variables to `.env.local` (quote the `ADMIN_PASSWORD_HASH` value), or pull them with `npx vercel env pull`, and run `npx vercel dev`.
+
+**Operational notes:**
+
+- Changing the password means generating a new hash, updating `ADMIN_PASSWORD_HASH`, and redeploying. Existing gate sessions stay valid until they expire; rotate `AUTH_SECRET` at the same time to sign everyone out immediately.
+- Rotating `AUTH_SECRET` invalidates every existing session.
+- The in-memory rate limiter is best-effort across serverless instances; it slows casual brute force but is not a replacement for a dedicated rate-limiting service.
+- `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `AUTH_SECRET` are server-side variables. Never prefix them with `VITE_`, which would expose them in the browser bundle.
 
 ### What the CMS manages
 
@@ -264,7 +317,7 @@ The CMS labels this collection **Professional Profiles**. The `id` field control
 - **Open Graph cover:** `public/images/og-cover.png` (1200×630) currently shows `FULL_NAME / ACADEMIC_TITLE` placeholders. Replace it with your own cover image (keep the same path/size), update the meta tags in `index.html`, and after deploying change `og:image` / `twitter:image` to an **absolute URL** plus a canonical link.
 - **Accessibility built in:** semantic landmarks, skip-to-content link, labelled controls, keyboard-accessible mobile menu with focus trap/Escape, visible focus rings, `prefers-reduced-motion` support, and alt text from data.
 - **Sample assets:** the portrait/about illustrations are original SVG placeholders, and the PDFs in `public/documents/` are placeholder documents marked as samples. Replace all of them before launch.
-- **Admin privacy:** `public/admin/index.html` has `noindex, nofollow`, and `public/robots.txt` disallows `/admin`. The real protection is GitHub authentication — the config file itself contains no secrets.
+- **Admin privacy:** `public/admin/index.html` has `noindex, nofollow`, and `public/robots.txt` disallows `/admin`, `/login`, and `/api/`. The deployed admin is additionally gated by the Vercel email/password login (see [Admin login gate](#admin-login-gate-vercel)); saving still requires a GitHub token. Never put tokens or secrets in `config.yml`.
 
 ---
 
@@ -276,12 +329,13 @@ The code is already pushed to **`hibeetech001-dotcom/First-code`** (branch `main
    - **Framework preset:** Vite
    - **Build command:** `npm run build`
    - **Output directory:** `dist`
+   - Add the admin-gate variables `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `AUTH_SECRET` (see [Admin login gate](#admin-login-gate-vercel)). The gate fails closed, so set them before the first deploy.
    - Add `VITE_CONTACT_ENDPOINT` under **Environment Variables** if you use the contact form.
-2. Click **Deploy**, then open `https://YOUR-SITE.vercel.app/admin/index.html` and sign in with a fine-grained token (see [Content management](#1-content-management-cms)).
+2. Click **Deploy**, open `https://YOUR-SITE.vercel.app/admin`, sign in at `/login` with the email and password, then sign in to Sveltia with a fine-grained token (see [Content management](#1-content-management-cms)).
 3. Make a small edit, save, and confirm that a commit appears on GitHub and a new Vercel deployment starts. The live site updates when the build finishes.
 4. After the final domain is known, update the canonical URL and absolute `og:url` / `og:image` values in `index.html`.
 
-Future content updates: edit locally or in the deployed admin, then commit and push — every push to `main` triggers a new deployment.
+Future content updates: edit locally or in the deployed admin, then commit and push — every push to `main` triggers a new deployment. The gate cookie lasts 12 hours; the GitHub token is stored separately in your browser's local storage until you sign out of Sveltia or revoke it.
 
 **Recreating the repository from scratch:** this repository is already initialized, committed, and pushed. If you copy the project folder without its Git history, install Git, then run the following. If you use a different repository — or rename, transfer, or fork this one — update `repo:` in `public/admin/config.yml` to `OWNER/REPOSITORY` and commit the change.
 
@@ -293,9 +347,9 @@ git remote add origin https://github.com/hibeetech001-dotcom/First-code.git
 git push -u origin main
 ```
 
-`vercel.json` redirects `/admin` and `/admin/` to `/admin/index.html` for convenience. The admin is served as a static file; no SPA rewrite is required.
+`vercel.json` redirects `/admin`, `/admin/`, `/login`, and `/login/` to their `index.html` files. The admin is served as a static file; no SPA rewrite is required.
 
-**Other hosts:** the site is fully static, so Netlify, Cloudflare Pages, and GitHub Pages work too. The CMS only needs a GitHub repository and a static host that rebuilds on push. For a GitHub Pages project site served from a subpath, set `base: '/repo/'` in `vite.config.js` and rebuild.
+**Other hosts:** the site is fully static, so Netlify, Cloudflare Pages, and GitHub Pages work too. The CMS only needs a GitHub repository and a static host that rebuilds on push. The email/password gate in `middleware.js` + `api/` is **Vercel-specific**; on another host, `/admin` is protected only by GitHub authentication unless you port the gate to that platform's functions. For a GitHub Pages project site served from a subpath, set `base: '/repo/'` in `vite.config.js` and rebuild.
 
 ---
 
@@ -311,7 +365,12 @@ git push -u origin main
 | Uploads do not appear on the site | Confirm the file is in `public/uploads/`, the saved path starts with `/uploads/`, and the deployment finished |
 | Changes were committed but the site is unchanged | Check the Vercel deployment log — the build may have failed |
 | Config error on the login screen | YAML indentation or an invalid option; compare against the [Sveltia config docs](https://sveltiacms.app/docs/config-basics) and the schema comment at the top of the file |
-| Admin returns 404 | Use `/admin/index.html`; confirm `dist/admin/index.html` exists after `npm run build` |
+| `/admin` keeps redirecting to `/login` | The gate cookie is missing or invalid. Confirm `AUTH_SECRET` is set for the environment you are viewing and redeploy; private windows discard cookies when closed |
+| Sign-in says it is not configured | Add `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `AUTH_SECRET` to the correct Vercel environment (Production vs Preview), then redeploy |
+| Sign-in always says “Incorrect email or password” | Regenerate the hash with `npm run hash-password`, paste the complete `scrypt$...` value, and confirm `ADMIN_EMAIL` matches (it is case-insensitive) |
+| Sign out leaves the GitHub session active | The gate session and the Sveltia GitHub token are separate; use Sveltia's own sign-out to clear the token |
+| `/login` is 404 on a non-Vercel host | `/login` is a Vercel redirect; use `/login/index.html` or add an equivalent rewrite |
+| Admin returns 404 | Use `/admin` (or `/admin/index.html`); confirm `dist/admin/index.html` exists after `npm run build` |
 | Admin page will not load | The Sveltia script is loaded from jsDelivr; check network access or self-host the pinned script |
 | Token expired or was revoked | Generate a new fine-grained token and sign in again |
 
@@ -330,7 +389,9 @@ git push -u origin main
 - [ ] Replace `og-cover.png` / favicon if your initials are not “FN”, and update `index.html` meta tags with real values and absolute URLs
 - [ ] Edit content locally at `http://localhost:5173/admin/index.html` (**Work with Local Repository**) and save a test change
 - [ ] Commit and push the content to `main`
-- [ ] Import `hibeetech001-dotcom/First-code` into Vercel, deploy, and confirm the live site
-- [ ] Sign in at the deployed `/admin/index.html` with a fine-grained token, make a test edit, and confirm the rebuild
+- [ ] Generate `ADMIN_PASSWORD_HASH` (`npm run hash-password`) and `AUTH_SECRET` (`npm run generate-secret`)
+- [ ] Import `hibeetech001-dotcom/First-code` into Vercel, add `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `AUTH_SECRET` (and `VITE_CONTACT_ENDPOINT` if used) **before** deploying, then deploy and confirm the live site
+- [ ] Sign in at `https://YOUR-SITE/login`, confirm `/admin` loads, and use **Sign out**
+- [ ] Sign in at the deployed `/admin` with a fine-grained token, make a test edit, and confirm the rebuild
 - [ ] Configure `VITE_CONTACT_ENDPOINT` (or keep the honest fallback) and test a real submission
 - [ ] Run `npm run build` and spot-check the result

@@ -10,12 +10,81 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="cms-config-url" href="/admin/config.yml" type="application/yaml" />
     <script src="https://cdn.jsdelivr.net/npm/@sveltia/cms@5.10.0/dist/sveltia-cms.js"></script>
+    <style>
+      .cms-signout {
+        position: fixed;
+        right: 1rem;
+        bottom: 1rem;
+        z-index: 2147483647;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid rgba(20, 43, 74, 0.16);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.96);
+        color: #142b4a;
+        font: 600 12px/1.2 system-ui, sans-serif;
+        text-decoration: none;
+        box-shadow: 0 6px 20px -10px rgba(20, 43, 74, 0.45);
+        backdrop-filter: blur(8px);
+      }
+
+      .cms-signout:hover {
+        border-color: rgba(20, 43, 74, 0.3);
+        background: #ffffff;
+      }
+
+      .cms-signout:focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+      }
+    </style>
   </head>
   <body>
+    <a
+      class="cms-signout"
+      id="cms-signout"
+      href="/api/logout"
+      title="Sign out of the content manager"
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path
+          d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+      Sign out
+    </a>
     <noscript>
       <p style="font-family: system-ui, sans-serif; padding: 2rem; text-align: center">
         The content manager requires JavaScript. Please enable it and reload this page.
       </p>
     </noscript>
+    <script>
+      document.getElementById('cms-signout').addEventListener('click', async (event) => {
+        event.preventDefault();
+        try {
+          await fetch('/api/logout', {
+            method: 'POST',
+            credentials: 'same-origin',
+          });
+        } catch {
+          // Fall back to the GET endpoint, which also clears the cookie.
+          window.location.assign('/api/logout');
+          return;
+        }
+        window.location.assign('/login/');
+      });
+    </script>
   </body>
 </html>

@@ -4,6 +4,12 @@
 # ---------------------------------------------------------------------------
 # Admin URL: /admin/index.html
 #
+# ADMIN LOGIN GATE
+#  On Vercel, middleware.js protects /admin with the email/password page at
+#  /login. Set ADMIN_EMAIL, ADMIN_PASSWORD_HASH, and AUTH_SECRET in Vercel
+#  before deploying (see README). The GitHub token below is still required to
+#  save content; the gate only controls access to the admin UI.
+#
 # REPOSITORY
 #  Connected to hibeetech001-dotcom/First-code on branch "main".
 #  If you rename, transfer, or fork the repository, update `repo:` below.

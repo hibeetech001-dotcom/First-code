@@ -13,6 +13,38 @@
       "source": "/admin/",
       "destination": "/admin/index.html",
       "permanent": false
+    },
+    {
+      "source": "/login",
+      "destination": "/login/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/login/",
+      "destination": "/login/index.html",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/login",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/login/:path*",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/admin/:path*",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
     }
   ]
 }
