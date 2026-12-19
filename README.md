@@ -13,23 +13,27 @@ A polished, responsive single-page academic portfolio built with **React 19**, *
 Requirements: **Node.js 20.19+** (or 22.12+), npm, and — for the CMS and deployment — **Git** plus a GitHub account.
 
 ```bash
-npm install        # install dependencies
-npm run dev        # start the dev server (http://localhost:5173)
-npm run build      # create a production build in dist/
-npm run preview    # preview the production build (http://localhost:4173)
+npm install           # install dependencies
+npm run setup-admin   # one-time: create local /admin sign-in (.env, gitignored)
+npm run dev           # start the dev server (http://localhost:5173)
+npm run build         # create a production build in dist/
+npm run preview       # preview the production build (http://localhost:4173)
 ```
 
 No React Router is needed: the site is a single page with accessible anchor navigation (`#home`, `#about`, …).
 
 ### Editing content locally
 
-The content manager is a static page at **`/admin/index.html`**. To edit this project on your machine without a GitHub login:
+The content manager is a static page at **`/admin`**. It is protected by the same email/password gate locally as it is on Vercel. The first time you edit on your machine:
 
 ```bash
+npm run setup-admin  # asks for an email + password, writes ADMIN_* values to .env
 npm run dev
 ```
 
-Then open **http://localhost:5173/admin/index.html** in **Chrome or Edge**, click **Work with Local Repository**, and select the project folder (the one containing `.git`). Edits are saved directly to `src/content/` and `public/uploads/`, and the site reloads as you save. See [Content management](#1-content-management-cms).
+Then open **http://localhost:5173/admin**, sign in with the email and password you entered, and in **Chrome or Edge** click **Work with Local Repository** and select the project folder (the one containing `.git`). Edits are saved directly to `src/content/` and `public/uploads/`, and the site reloads as you save. See [Content management](#1-content-management-cms).
+
+The public portfolio itself never requires a login. To change the local admin password later, run `npm run setup-admin` again; the dev server reloads `.env` automatically.
 
 ---
 
@@ -39,7 +43,7 @@ Then open **http://localhost:5173/admin/index.html** in **Chrome or Edge**, clic
 api/                login + logout Vercel functions for the admin gate
 lib/auth.js         signed-session helpers shared by the functions and middleware
 middleware.js       Vercel Routing Middleware that protects /admin
-scripts/            hash-password and generate-secret helpers
+scripts/            hash-password, generate-secret, setup-admin, and the local dev-gate plugin
 public/
   admin/            Sveltia CMS (index.html + config.yml)
   login/            email/password sign-in page
@@ -105,14 +109,14 @@ The CMS is configured with `auth_methods: [token]`, so no OAuth server or callba
 
 ### Option B — edit locally
 
-This project is already a Git repository connected to GitHub, and local editing requires no token. Sveltia edits the working tree directly in the browser using the File System Access API:
+This project is already a Git repository connected to GitHub, and local editing requires no GitHub token. Sveltia edits the working tree directly in the browser using the File System Access API:
 
-1. Run `npm run dev`.
-2. In **Chrome or Edge**, open `http://localhost:5173/admin/index.html`.
+1. Run `npm run setup-admin` once to create your local `/admin` sign-in (stored in `.env`, which is gitignored), then start `npm run dev`.
+2. In **Chrome or Edge**, open `http://localhost:5173/admin` and sign in with the email and password you set.
 3. Choose **Work with Local Repository** and select the **project root folder** (the one containing `.git`).
 4. Grant **Edit files** permission when the browser asks.
 5. Edit a section and press **Save**. Files under `src/content/` and `public/uploads/` change on disk, and the site hot-reloads.
-6. Review and publish the changes:
+6. Press **Sign out** when finished, then review and publish the changes:
    ```bash
    git status
    git diff
@@ -133,6 +137,7 @@ The deployed content manager can be protected by an email/password gate that run
 | `api/login.js` | Verifies the credentials and sets a signed `HttpOnly` session cookie |
 | `api/logout.js` | Clears the session |
 | `middleware.js` | Redirects `/admin` to `/login` unless the cookie is valid |
+| `scripts/dev-gate-plugin.js` | Runs the same middleware and API handlers inside `npm run dev` |
 
 The password is never shipped to the browser: Vercel checks a **scrypt hash** stored in an environment variable. Sessions last 12 hours and are signed with `AUTH_SECRET`. Failed attempts are delayed and rate-limited per server instance.
 
@@ -155,14 +160,16 @@ The password is never shipped to the browser: Vercel checks a **scrypt hash** st
    | `ADMIN_PASSWORD_HASH` | The `scrypt$...` value from step 1 |
    | `AUTH_SECRET` | The value from step 2 (32+ characters) |
 
+   For local development, `npm run setup-admin` does steps 1–2 and writes the same three values to `.env` for you; you can copy them from there into Vercel too.
+
 4. Redeploy. Open `https://YOUR-SITE/admin` — you are redirected to `/login`; sign in and the admin loads.
 5. Use the **Sign out** button in the bottom-right of the admin, or visit `/api/logout`, to end the session.
 
 > **Set these before the first deploy.** The middleware fails closed: if the variables are missing, `/admin` redirects to `/login` and sign-in reports that it is not configured.
 
-> **What this does and does not protect:** the gate controls who can load the admin UI. Saving content still uses the GitHub fine-grained token described above — that token is the actual write credential. The public portfolio remains public. The gate is Vercel-specific; on another static host, `/admin` is protected only by GitHub authentication.
+> **What this does and does not protect:** the gate controls who can load the admin UI. Saving content still uses the GitHub fine-grained token described above — that token is the actual write credential. The public portfolio remains public. On another static host (outside Vercel), `/admin` is protected only by GitHub authentication.
 
-**Local development:** `npm run dev` serves the Vite site only — it does not run `middleware.js` or the `api/` functions, so `/admin` stays open on localhost. To exercise the gate locally, install the Vercel CLI, link the project (`npx vercel link`), add the three variables to `.env.local` (quote the `ADMIN_PASSWORD_HASH` value), or pull them with `npx vercel env pull`, and run `npx vercel dev`.
+**Local development:** `npm run dev` now runs the same gate. `scripts/dev-gate-plugin.js` mounts `middleware.js`, `api/login.js`, and `api/logout.js` in the Vite dev server, so `/admin` behaves the same way on localhost. It reads `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `AUTH_SECRET` from `.env`, `.env.local`, `.env.development`, or `.env.development.local` without expanding `$` characters (so the `scrypt$...` hash stays intact); real shell environment variables take precedence. If the variables are missing, local `/admin` also fails closed and the terminal prints an `[admin-gate]` warning — run `npm run setup-admin` to create `.env` and restore your own credentials, and never commit `.env`. `npx vercel dev` still works if you want the full Vercel runtime locally. `npm run preview` serves the static production build only and does not include the gate.
 
 **Operational notes:**
 

@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "hash-password": "node scripts/hash-password.mjs",
-    "generate-secret": "node scripts/generate-secret.mjs"
+    "generate-secret": "node scripts/generate-secret.mjs",
+    "setup-admin": "node scripts/setup-local-admin.mjs"
   },
   "engines": {
     "node": ">=20.19"

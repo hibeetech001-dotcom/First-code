@@ -218,7 +218,7 @@ export default async function handler(req, res) {
       '[admin-login] Missing configuration: set ADMIN_EMAIL, ADMIN_PASSWORD_HASH, and AUTH_SECRET.',
     );
     return sendJson(res, 503, {
-      error: 'Sign-in is not configured yet. Set the admin environment variables in Vercel.',
+      error: 'Sign-in is not configured yet. Set the admin environment variables for this deployment.',
     });
   }
 
