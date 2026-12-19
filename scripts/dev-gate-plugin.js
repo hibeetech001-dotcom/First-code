@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { readGithubCmsToken } from '../lib/cms-token.js';
 
 /**
  * Vite dev-server plugin that mirrors the deployed admin gate.
@@ -121,6 +122,15 @@ function loadGateEnvironment(root, mode, logger) {
   } else {
     logger.info('[admin-gate] Local admin sign-in gate is active for /admin.');
   }
+
+  if (!readGithubCmsToken()) {
+    logger.warn(
+      '[admin-cms-token] GITHUB_CMS_TOKEN is missing or invalid; after sign-in, ' +
+        '/admin will show setup steps instead of the content manager. Add a GitHub fine-grained ' +
+        'token with Contents: Read and write for this repository to .env (or run ' +
+        '"npm run setup-admin") and restart.',
+    );
+  }
 }
 
 function toWebHeaders(nodeHeaders) {
@@ -154,22 +164,28 @@ function sendJsonError(res, message) {
   res.end(JSON.stringify({ error: message }));
 }
 
+const API_HANDLERS = {
+  '/api/login': () => import('../api/login.js'),
+  '/api/logout': () => import('../api/logout.js'),
+  '/api/cms-token': () => import('../api/cms-token.js'),
+};
+
 function createGateMiddleware(server) {
   let middlewareModule;
-  let loginModule;
-  let logoutModule;
+  /** @type {Map<string, Promise<{ default: Function }>>} */
+  const apiModules = new Map();
 
-  async function loadModule(kind) {
-    if (kind === 'login') {
-      loginModule ??= await import('../api/login.js');
-      return loginModule.default;
-    }
-    if (kind === 'logout') {
-      logoutModule ??= await import('../api/logout.js');
-      return logoutModule.default;
-    }
+  async function loadModule() {
     middlewareModule ??= await import('../middleware.js');
     return middlewareModule.default;
+  }
+
+  async function loadApiHandler(pathname) {
+    if (!apiModules.has(pathname)) {
+      apiModules.set(pathname, API_HANDLERS[pathname]());
+    }
+    const module = await apiModules.get(pathname);
+    return module.default;
   }
 
   return async function devAdminGate(req, res, next) {
@@ -182,9 +198,9 @@ function createGateMiddleware(server) {
     }
     const pathname = url.pathname;
 
-    if (pathname === '/api/login' || pathname === '/api/logout') {
+    if (Object.hasOwn(API_HANDLERS, pathname)) {
       try {
-        const handler = await loadModule(pathname === '/api/login' ? 'login' : 'logout');
+        const handler = await loadApiHandler(pathname);
         await handler(req, res);
       } catch (error) {
         server.config.logger.error(
@@ -198,7 +214,7 @@ function createGateMiddleware(server) {
     if (!GATE_PATH_PATTERN.test(pathname)) return next();
 
     try {
-      const handle = await loadModule('middleware');
+      const handle = await loadModule();
       const request = new Request(url, {
         method: req.method || 'GET',
         headers: toWebHeaders(req.headers),

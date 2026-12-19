@@ -4,17 +4,41 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#142B4A" />
     <title>Content Manager · Academic Portfolio</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="cms-config-url" href="/admin/config.yml" type="application/yaml" />
-    <script src="https://cdn.jsdelivr.net/npm/@sveltia/cms@5.10.0/dist/sveltia-cms.js"></script>
     <style>
+      :root {
+        --navy-800: #142b4a;
+        --royal-600: #2563eb;
+        --royal-700: #1d4ed8;
+        --ink: #252b36;
+        --muted: #4b5565;
+        --mist: #f5f7fa;
+        --line: #e3e8f0;
+        --gold-500: #c5a15a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
       .cms-signout {
         position: fixed;
-        right: 1rem;
-        bottom: 1rem;
+        right: max(1rem, env(safe-area-inset-right));
+        bottom: max(1rem, env(safe-area-inset-bottom));
         z-index: 2147483647;
         display: inline-flex;
         align-items: center;
@@ -23,8 +47,8 @@
         border: 1px solid rgba(20, 43, 74, 0.16);
         border-radius: 999px;
         background: rgba(255, 255, 255, 0.96);
-        color: #142b4a;
-        font: 600 12px/1.2 system-ui, sans-serif;
+        color: var(--navy-800);
+        font: 600 12px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
         text-decoration: none;
         box-shadow: 0 6px 20px -10px rgba(20, 43, 74, 0.45);
         backdrop-filter: blur(8px);
@@ -36,8 +60,143 @@
       }
 
       .cms-signout:focus-visible {
-        outline: 2px solid #2563eb;
+        outline: 2px solid var(--royal-600);
         outline-offset: 2px;
+      }
+
+      /* -------------------------------------------------------------------
+       * Boot / error panel
+       * Sits above the CMS while it loads. It also becomes the friendly error
+       * screen when the GitHub connection is missing or rejected, so the
+       * Sveltia sign-in form is never shown after the admin login gate.
+       * ----------------------------------------------------------------- */
+      .cms-boot {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483646;
+        display: grid;
+        place-items: center;
+        overflow-y: auto;
+        padding: clamp(1.25rem, 5vw, 3rem);
+        background:
+          radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.1), transparent 38%),
+          radial-gradient(circle at 92% 94%, rgba(197, 161, 90, 0.12), transparent 36%),
+          var(--mist);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+
+      .cms-boot__card {
+        width: 100%;
+        max-width: 34rem;
+        padding: clamp(1.75rem, 5vw, 2.75rem);
+        border: 1px solid var(--line);
+        border-radius: 1.1rem;
+        background: #ffffff;
+        box-shadow: 0 24px 60px -32px rgba(20, 43, 74, 0.35);
+      }
+
+      .cms-boot__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.75rem;
+      }
+
+      .cms-boot__logo {
+        display: block;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 0.7rem;
+      }
+
+      .cms-boot__spinner {
+        width: 1.5rem;
+        height: 1.5rem;
+        border: 2.5px solid var(--line);
+        border-top-color: var(--royal-600);
+        border-radius: 50%;
+        animation: cms-boot-spin 0.8s linear infinite;
+      }
+
+      .cms-boot--error .cms-boot__spinner {
+        display: none;
+      }
+
+      @keyframes cms-boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .cms-boot__eyebrow {
+        margin: 0 0 0.65rem;
+        color: var(--royal-600);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .cms-boot__title {
+        margin: 0;
+        color: var(--navy-800);
+        font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+        font-size: clamp(1.75rem, 4vw, 2.3rem);
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        line-height: 1.12;
+      }
+
+      .cms-boot__text {
+        margin: 1rem 0 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+        line-height: 1.65;
+        white-space: pre-line;
+      }
+
+      .cms-boot__actions {
+        margin-top: 1.75rem;
+        padding-top: 1.35rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .cms-boot__button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.85rem;
+        padding: 0 1.25rem;
+        border: 0;
+        border-radius: 0.7rem;
+        background: var(--royal-600);
+        color: #ffffff;
+        font: 600 0.92rem/1.2 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        cursor: pointer;
+        box-shadow: 0 10px 24px -12px rgba(37, 99, 235, 0.65);
+        transition: background 0.15s ease;
+      }
+
+      .cms-boot__button:hover {
+        background: var(--royal-700);
+      }
+
+      .cms-boot__button:focus-visible {
+        outline: 2px solid var(--royal-600);
+        outline-offset: 3px;
+      }
+
+      .cms-boot--error .cms-boot__card {
+        border-top: 3px solid var(--gold-500);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cms-boot__spinner {
+          animation: none;
+          border-color: var(--royal-600);
+        }
       }
     </style>
   </head>
@@ -65,26 +224,487 @@
       </svg>
       Sign out
     </a>
+
+    <div
+      class="cms-boot"
+      id="cms-boot"
+      role="status"
+      aria-live="polite"
+      aria-busy="true"
+    >
+      <div class="cms-boot__card">
+        <div class="cms-boot__top">
+          <img
+            class="cms-boot__logo"
+            src="/favicon.svg"
+            alt=""
+            width="44"
+            height="44"
+          />
+          <span class="cms-boot__spinner" aria-hidden="true"></span>
+        </div>
+        <p class="cms-boot__eyebrow">Content Manager</p>
+        <h1 class="cms-boot__title" id="cms-boot-title">Opening your workspace…</h1>
+        <p class="cms-boot__text" id="cms-boot-message">
+          Checking your admin session and GitHub connection.
+        </p>
+        <div class="cms-boot__actions" id="cms-boot-actions" hidden>
+          <button class="cms-boot__button" id="cms-boot-retry" type="button">
+            Try again
+          </button>
+        </div>
+      </div>
+    </div>
+
     <noscript>
       <p style="font-family: system-ui, sans-serif; padding: 2rem; text-align: center">
         The content manager requires JavaScript. Please enable it and reload this page.
       </p>
     </noscript>
+
     <script>
-      document.getElementById('cms-signout').addEventListener('click', async (event) => {
-        event.preventDefault();
-        try {
-          await fetch('/api/logout', {
-            method: 'POST',
-            credentials: 'same-origin',
-          });
-        } catch {
-          // Fall back to the GET endpoint, which also clears the cookie.
-          window.location.assign('/api/logout');
-          return;
+      (() => {
+        const USER_STORAGE_KEY = 'sveltia-cms.user';
+        const LEGACY_USER_STORAGE_KEYS = ['decap-cms-user', 'netlify-cms-user'];
+        const PREFS_STORAGE_KEY = 'sveltia-cms.prefs';
+        const AUTH_SECRETS_STORAGE_KEY = 'sveltia-cms.auth';
+        const CMS_SCRIPT_URL =
+          'https://cdn.jsdelivr.net/npm/@sveltia/cms@5.10.0/dist/sveltia-cms.js';
+        const BOOT_TIMEOUT_MS = 20000;
+        const WATCHDOG_INTERVAL_MS = 200;
+
+        const boot = document.getElementById('cms-boot');
+        const bootTitle = document.getElementById('cms-boot-title');
+        const bootMessage = document.getElementById('cms-boot-message');
+        const bootActions = document.getElementById('cms-boot-actions');
+        const retryButton = document.getElementById('cms-boot-retry');
+        const signOutLink = document.getElementById('cms-signout');
+
+        let signOutStarted = false;
+        let shellTimer = null;
+        let watchdogTimer = null;
+
+        function stopTimers() {
+          if (shellTimer !== null) {
+            window.clearInterval(shellTimer);
+            shellTimer = null;
+          }
+          if (watchdogTimer !== null) {
+            window.clearInterval(watchdogTimer);
+            watchdogTimer = null;
+          }
         }
-        window.location.assign('/login/');
-      });
+
+        function setBusy(title, message) {
+          boot.hidden = false;
+          boot.classList.remove('cms-boot--error');
+          boot.setAttribute('role', 'status');
+          boot.setAttribute('aria-live', 'polite');
+          boot.setAttribute('aria-busy', 'true');
+          bootTitle.textContent = title;
+          bootMessage.textContent = message;
+          bootActions.hidden = true;
+        }
+
+        function showError(title, message) {
+          stopTimers();
+          boot.hidden = false;
+          boot.classList.add('cms-boot--error');
+          boot.setAttribute('role', 'alert');
+          boot.setAttribute('aria-live', 'assertive');
+          boot.setAttribute('aria-busy', 'false');
+          bootTitle.textContent = title;
+          bootMessage.textContent = message;
+          bootActions.hidden = false;
+          if (!signOutStarted) {
+            retryButton.focus({ preventScroll: true });
+          }
+        }
+
+        function hideBoot() {
+          boot.hidden = true;
+        }
+
+        /** @returns {Record<string, any> | null} */
+        function readCmsUserCache() {
+          try {
+            const raw = window.localStorage.getItem(USER_STORAGE_KEY);
+            if (!raw) return null;
+            const value = JSON.parse(raw);
+            return value && typeof value === 'object' ? value : null;
+          } catch {
+            return null;
+          }
+        }
+
+        function hasCmsSession() {
+          const value = readCmsUserCache();
+          return Boolean(
+            value &&
+              value.backendName === 'github' &&
+              typeof value.token === 'string' &&
+              value.token.length > 0,
+          );
+        }
+
+        function removeCmsShell() {
+          document
+            .querySelectorAll('body > .sui')
+            .forEach((element) => element.remove());
+        }
+
+        function showSessionEnded() {
+          stopTimers();
+          removeCmsShell();
+          showError(
+            'GitHub session ended',
+            'The content manager is no longer connected to GitHub. The token may have expired or lost access to the repository, or the CMS signed out.\n\nSelect "Try again" to reconnect using your admin session. If this keeps happening, replace GITHUB_CMS_TOKEN with a new fine-grained token that has Contents: Read and write access, then try again.',
+          );
+        }
+
+        /**
+         * Clear the GitHub credential cached by Sveltia, then sign out of the
+         * admin gate. Sensitive integration preferences are removed as well,
+         * while harmless UI preferences such as the theme are kept.
+         */
+        function clearCmsBrowserData() {
+          try {
+            window.localStorage.removeItem(USER_STORAGE_KEY);
+            LEGACY_USER_STORAGE_KEYS.forEach((key) => window.localStorage.removeItem(key));
+            window.localStorage.removeItem(AUTH_SECRETS_STORAGE_KEY);
+
+            const rawPrefs = window.localStorage.getItem(PREFS_STORAGE_KEY);
+            if (rawPrefs) {
+              const prefs = JSON.parse(rawPrefs);
+              if (prefs && typeof prefs === 'object' && !Array.isArray(prefs)) {
+                delete prefs.apiKeys;
+                delete prefs.logins;
+                delete prefs.deployHookURL;
+                delete prefs.deployHookAuthHeader;
+                delete prefs.magicLinkAccount;
+                window.localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(prefs));
+              }
+            }
+          } catch {
+            // Storage may be unavailable; the server session is still cleared.
+          }
+
+          try {
+            window.sessionStorage.removeItem('sveltia-cms.auth-popup');
+          } catch {
+            // Ignore unavailable session storage.
+          }
+        }
+
+        signOutLink.addEventListener('click', async (event) => {
+          event.preventDefault();
+          if (signOutStarted) return;
+          signOutStarted = true;
+          stopTimers();
+          clearCmsBrowserData();
+
+          try {
+            const response = await window.fetch('/api/logout', {
+              method: 'POST',
+              credentials: 'same-origin',
+              headers: { Accept: 'application/json' },
+            });
+            if (!response.ok) throw new Error('Sign-out request failed.');
+          } catch {
+            // The GET endpoint also clears the cookie and redirects to /login/.
+            window.location.assign('/api/logout');
+            return;
+          }
+
+          window.location.assign('/login/');
+        });
+
+        retryButton.addEventListener('click', () => {
+          window.location.reload();
+        });
+
+        function redirectToLogin() {
+          const next = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+          window.location.replace(`/login/?next=${encodeURIComponent(next)}`);
+        }
+
+        /**
+         * Confirm with GitHub that the token is still valid before handing it
+         * to Sveltia, so a revoked token shows setup steps instead of the CMS
+         * sign-in form.
+         * @param {string} token
+         */
+        async function verifyGithubToken(token) {
+          const controller = new AbortController();
+          const timer = window.setTimeout(() => controller.abort(), 10000);
+
+          try {
+            let response;
+            try {
+              response = await window.fetch('https://api.github.com/user', {
+                headers: {
+                  Accept: 'application/vnd.github+json',
+                  Authorization: `token ${token}`,
+                },
+                cache: 'no-store',
+                signal: controller.signal,
+              });
+            } catch {
+              return { ok: false, reason: 'network' };
+            }
+
+            if (!response.ok) {
+              return { ok: false, reason: 'http', status: response.status };
+            }
+
+            let profile;
+            try {
+              profile = await response.json();
+            } catch {
+              return { ok: false, reason: 'http', status: response.status };
+            }
+
+            if (!profile || typeof profile.login !== 'string') {
+              return { ok: false, reason: 'http', status: response.status };
+            }
+
+            return { ok: true };
+          } finally {
+            window.clearTimeout(timer);
+          }
+        }
+
+        function startWatchdog() {
+          watchdogTimer = window.setInterval(() => {
+            if (signOutStarted) return;
+            if (!hasCmsSession()) {
+              showSessionEnded();
+            }
+          }, WATCHDOG_INTERVAL_MS);
+        }
+
+        /**
+         * Read an error rendered by Sveltia on its entrance page (repository,
+         * branch, access or configuration errors). Loading states only render a
+         * text-only "Loading…" alert, while real errors include an `.error`
+         * element with the details (and a Sign In form we must never show).
+         * @param {Element} entrance
+         * @returns {string} Error message, or an empty string while loading.
+         */
+        function readEntranceError(entrance) {
+          const details = entrance.querySelector('[role="alert"] .error');
+          if (!details) return '';
+          const alert = details.closest('[role="alert"]');
+          const text = (alert?.innerText || alert?.textContent || '')
+            .replace(/\s+/g, ' ')
+            .trim();
+          const detailText = (details.innerText || details.textContent || '')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (text) return text;
+          return detailText;
+        }
+
+        function waitForCmsShell() {
+          const startedAt = Date.now();
+          /** @type {Element | null} */
+          let guardedShell = null;
+
+          shellTimer = window.setInterval(() => {
+            if (signOutStarted) {
+              stopTimers();
+              return;
+            }
+
+            if (!hasCmsSession()) {
+              showSessionEnded();
+              return;
+            }
+
+            const shell = document.querySelector('body > .sui');
+            if (shell) {
+              // Keep the Sveltia app out of the tab order and off the
+              // accessibility tree while it runs behind our boot panel
+              if (guardedShell !== shell) {
+                guardedShell = shell;
+                try {
+                  shell.inert = true;
+                } catch {
+                  // Older browsers ignore `inert`; the panel still covers it.
+                }
+              }
+
+              const entrance = shell.querySelector('.main > .container');
+              if (!entrance) {
+                // The actual editor has replaced Sveltia's entrance page.
+                stopTimers();
+                try {
+                  shell.inert = false;
+                } catch {
+                  // Nothing to restore.
+                }
+                hideBoot();
+                startWatchdog();
+                return;
+              }
+
+              const entranceError = readEntranceError(entrance);
+              if (entranceError) {
+                removeCmsShell();
+                showError(
+                  'Content manager could not load',
+                  `${entranceError}\n\nCheck the repository name and branch in public/admin/config.yml and that GITHUB_CMS_TOKEN is a fine-grained token with Contents: Read and write access to this repository. Then select "Try again".`,
+                );
+                return;
+              }
+            }
+
+            if (Date.now() - startedAt > BOOT_TIMEOUT_MS) {
+              showError(
+                'Content manager is taking too long',
+                'Sveltia CMS did not finish loading. Check your internet connection, then select "Try again".',
+              );
+            }
+          }, 80);
+        }
+
+        function loadCmsScript() {
+          setBusy('Opening your workspace…', 'Loading the content manager.');
+          const script = document.createElement('script');
+          script.src = CMS_SCRIPT_URL;
+          script.async = true;
+          script.addEventListener('load', () => {
+            if (signOutStarted) return;
+            waitForCmsShell();
+          });
+          script.addEventListener('error', () => {
+            if (signOutStarted) return;
+            showError(
+              'Content manager did not load',
+              'The Sveltia CMS script could not be downloaded. Check your internet connection or content blocker, then select "Try again".',
+            );
+          });
+          document.head.append(script);
+        }
+
+        async function openContentManager() {
+          setBusy(
+            'Opening your workspace…',
+            'Checking your admin session and GitHub connection.',
+          );
+
+          let response;
+          try {
+            response = await window.fetch('/api/cms-token', {
+              method: 'GET',
+              credentials: 'same-origin',
+              cache: 'no-store',
+              headers: { Accept: 'application/json' },
+            });
+          } catch {
+            if (signOutStarted) return;
+            showError(
+              'Content manager unavailable',
+              'The admin service could not be reached. Check your connection, then select "Try again".',
+            );
+            return;
+          }
+
+          if (signOutStarted) return;
+
+          if (response.status === 401) {
+            redirectToLogin();
+            return;
+          }
+
+          let data = {};
+          try {
+            data = await response.json();
+          } catch {
+            data = {};
+          }
+
+          if (signOutStarted) return;
+
+          if (!response.ok) {
+            if (data.code === 'CMS_TOKEN_MISSING') {
+              showError(
+                'Connect GitHub to continue',
+                'Your email and password were accepted. The content manager still needs a GitHub credential on the server before it can open and save content.\n\n1. Create a fine-grained GitHub token for this portfolio repository with Contents: Read and write.\n2. Add it as GITHUB_CMS_TOKEN in Vercel → Settings → Environment Variables and redeploy. For local development, run npm run setup-admin or add it to .env.\n3. Select "Try again".',
+              );
+              return;
+            }
+
+            showError(
+              'Content manager unavailable',
+              data.error ||
+                'The admin service did not respond as expected. Make sure you are using the Vercel deployment or npm run dev, then select "Try again".',
+            );
+            return;
+          }
+
+          if (typeof data.token !== 'string' || !data.token) {
+            showError(
+              'Content manager unavailable',
+              'The admin service did not return a GitHub connection. Select "Try again", or check the server logs.',
+            );
+            return;
+          }
+
+          setBusy('Connecting to GitHub…', 'Confirming the saved GitHub connection.');
+          const check = await verifyGithubToken(data.token);
+          if (signOutStarted) return;
+
+          if (!check.ok) {
+            if (check.reason === 'network') {
+              showError(
+                "Can't reach GitHub",
+                'The admin session is valid, but GitHub could not be reached to confirm the saved connection. Check your internet connection, then select "Try again".',
+              );
+              return;
+            }
+
+            if (check.status === 401) {
+              showError(
+                'GitHub rejected the token',
+                'The saved GitHub credential was rejected. It may have expired or been revoked.\n\nCreate a new fine-grained token for this repository with Contents: Read and write, update GITHUB_CMS_TOKEN in Vercel (or .env for local development), then select "Try again".',
+              );
+              return;
+            }
+
+            showError(
+              'GitHub connection check failed',
+              `GitHub could not confirm the saved credential (HTTP ${check.status}). This can be a temporary rate limit, or the token may lack access.\n\nWait a moment and select "Try again". If it keeps failing, replace GITHUB_CMS_TOKEN with a new fine-grained token that has Contents: Read and write access.`,
+            );
+            return;
+          }
+
+          try {
+            LEGACY_USER_STORAGE_KEYS.forEach((key) => window.localStorage.removeItem(key));
+            window.localStorage.removeItem(AUTH_SECRETS_STORAGE_KEY);
+            window.localStorage.setItem(
+              USER_STORAGE_KEY,
+              JSON.stringify({ backendName: 'github', token: data.token }),
+            );
+          } catch {
+            showError(
+              'Browser storage is blocked',
+              'The content manager could not store its GitHub session in this browser. Allow local storage for this site (including private/incognito exceptions), then select "Try again".',
+            );
+            return;
+          }
+
+          loadCmsScript();
+        }
+
+        window.addEventListener('pageshow', (event) => {
+          if (event.persisted && !signOutStarted) {
+            window.location.reload();
+          }
+        });
+
+        openContentManager();
+      })();
     </script>
   </body>
 </html>

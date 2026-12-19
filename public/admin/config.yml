@@ -6,9 +6,15 @@
 #
 # ADMIN LOGIN GATE
 #  On Vercel, middleware.js protects /admin with the email/password page at
-#  /login. Set ADMIN_EMAIL, ADMIN_PASSWORD_HASH, and AUTH_SECRET in Vercel
-#  before deploying (see README). The GitHub token below is still required to
-#  save content; the gate only controls access to the admin UI.
+#  /login. Set ADMIN_EMAIL, ADMIN_PASSWORD_HASH, AUTH_SECRET, and
+#  GITHUB_CMS_TOKEN in Vercel before deploying (see README).
+#
+#  After the email/password gate succeeds, the admin page fetches the GitHub
+#  token from /api/cms-token and opens Sveltia CMS directly. There is no second
+#  Sveltia sign-in screen and no GitHub token is typed into the browser.
+#  GITHUB_CMS_TOKEN is a fine-grained GitHub token with Contents: Read and
+#  write access to this repository. It lives only in server environment
+#  variables / the gitignored .env file; never put it in this config.
 #
 # REPOSITORY
 #  Connected to hibeetech001-dotcom/First-code on branch "main".
@@ -17,13 +23,14 @@
 # BEFORE DEPLOYING
 #  1. Commit and push to the "main" branch.
 #  2. Deploy the repository to Vercel (build: npm run build, output: dist).
-#  3. Open https://YOUR-SITE/admin/index.html and sign in with a fine-grained
-#     GitHub token that has Contents: Read and write for this repository.
+#  3. Open https://YOUR-SITE/admin and sign in with the email/password from
+#     ADMIN_EMAIL / ADMIN_PASSWORD_HASH. The editor opens directly.
 #
 # LOCAL EDITING
-#  Run `npm run dev`, open http://localhost:5173/admin/index.html in Chrome or
-#  Edge, choose "Work with Local Repository", and select the project folder.
-#  This requires Git to be installed and the folder to be a Git repository.
+#  Run `npm run setup-admin` once (asks for the admin email/password and the
+#  GitHub token, written to the gitignored .env), then `npm run dev`, open
+#  http://localhost:5173/admin, and sign in. Saving commits to branch "main"
+#  on GitHub, which triggers a new Vercel deployment.
 #
 # MEDIA
 #  Uploads are saved to public/uploads/ and referenced as /uploads/...
@@ -34,6 +41,8 @@ backend:
   name: github
   repo: hibeetech001-dotcom/First-code
   branch: main
+  # Token-based GitHub access. The token is handed to the admin page only after
+  # the /admin email/password gate succeeds (see api/cms-token.js).
   auth_methods: [token]
 
 media_folder: public/uploads
